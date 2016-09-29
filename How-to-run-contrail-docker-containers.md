@@ -1,4 +1,3 @@
-# How to run contrail docker containers
 
 This document provide a step by step guide to run contrail in containers in single node. Multi-node setup would need more customization which is not explained in this guide.
 
