@@ -3,7 +3,7 @@ This document provide a step by step guide to run contrail in containers in sing
 
 NOTE: Steps mentioned in this guide works well with ubuntu 14.04 base operating system - other operating system need customizations to make agent container work properly.
 
-An internal docker registry is created in sunnyvale office on IP (10.84.34.155) and a set of containers with 3.1.1.0-29 has been created and pushed to this registry which are ready to use. Here are the steps:
+An internal docker registry is created in sunnyvale office on IP (10.84.34.155) and a set of containers with 3.2.0.0-3004 has been created and pushed to this registry which are ready to use. Here are the steps:
 
 * Install docker - refer https://docs.docker.com/engine/installation/ or just get script from  https://get.docker.com/ and run it.
 * Configure local docker to use insecure registry that is 10.84.34.155:5000
@@ -29,7 +29,7 @@ An internal docker registry is created in sunnyvale office on IP (10.84.34.155) 
 * Then restart docker service
 * Run controller container
 ```
-$ docker run --privileged=true --name controller --cap-add=AUDIT_WRITE --pid=host --net=host -e CLOUD_ORCHESTRATOR=kubernetes -td 10.84.34.155:5000/contrail-controller-liberty:3.1.1.0-29
+$ docker run --privileged=true --name controller --cap-add=AUDIT_WRITE --pid=host --net=host -e CLOUD_ORCHESTRATOR=kubernetes -td 10.84.34.155:5000/contrail-controller-liberty:3.2.0.0-3004
 
 ```
 
@@ -45,10 +45,16 @@ $ docker logs -f controller
 * Now you should be able to use webui from that machine's(wherever you run these containers) port 8080. Note that we are not using keystone and not containerizing openstack pieces right now, so you have to use static auth for webui, which is default to username: admin, password: contrail123.
 Once the container is fully up (it would take about 2-3 minutes to come up), you will be able to see all config, control, database components are up in webui, and you should be able to create network objects using webui or config api.
 
+* Run analyticsdb container
+```
+$ docker run --privileged=true --name analyticsdb --cap-add=AUDIT_WRITE --pid=host --net=host -e CLOUD_ORCHESTRATOR=kubernetes -d 10.84.34.155:5000/contrail-analyticsdb:3.2.0.0-3004
+
+```
+
 * Run analytics container
 
 ```
-$ docker run --privileged=true --name analytics --cap-add=AUDIT_WRITE --pid=host --net=host -e CLOUD_ORCHESTRATOR=kubernetes -d 10.84.34.155:5000/contrail-analytics-liberty:3.1.1.0-29
+$ docker run --privileged=true --name analytics --cap-add=AUDIT_WRITE --pid=host --net=host -e CLOUD_ORCHESTRATOR=kubernetes -d 10.84.34.155:5000/contrail-analytics-liberty:3.2.0.0-3004
 
 ```
 Once analytics container is fully up, you will see analytics is up in the webui.
@@ -66,7 +72,7 @@ $ sudo yum install kernel-devel-$(uname -r) kernel-headers-$(uname -r)
 $ sudo apt-get install linux-headers-$(uname -r)
 
 # Start the container
-$ docker run --name agent -v /usr/src:/usr/src  -v /lib/modules:/lib/modules --privileged=true --cap-add=AUDIT_WRITE --pid=host --net=host -e CLOUD_ORCHESTRATOR=kubernetes -e VROUTER_PHYSICAL_INTERFACE=eth0 -d 10.84.34.155:5000/contrail-agent-liberty:3.1.1.0-29
+$ docker run --name agent -v /usr/src:/usr/src  -v /lib/modules:/lib/modules --privileged=true --cap-add=AUDIT_WRITE --pid=host --net=host -e CLOUD_ORCHESTRATOR=kubernetes -e VROUTER_PHYSICAL_INTERFACE=eth0 -d 10.84.34.155:5000/contrail-agent-liberty:3.2.0.0-3004
 
 ```
 agent container will take 2-3 minutes to start completely, you may check console logs for the progress using the command "docker logs -f agent"
