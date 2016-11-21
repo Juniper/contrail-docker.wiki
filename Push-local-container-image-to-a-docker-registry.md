@@ -20,5 +20,6 @@ Run below commands to push local docker image to remote docker registry.
 * One can verify the registry is updated with new image by listing all tags of the image 
   ```
   $ curl http://10.84.34.155:5000/v2/contrail-controller/tags/list
-{"name":"contrail-controller","tags":["4.0.0.0-3011","3.2.0.0-3004","3.2.0.0-3004-1","3.1.1.0-29"]}
+
+  {"name":"contrail-controller","tags":["4.0.0.0-3011","3.2.0.0-3004","3.2.0.0-3004-1","3.1.1.0-29"]}
   ```
