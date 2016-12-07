@@ -34,5 +34,6 @@ ENTRYPOINT /entrypoint.sh
 $ docker build  -t 10.84.34.155:5000/contrail-kube-manager:4.0.0.0-3016 /tmp/kube_manager/
 
 * Push new image to registry
+
 $ docker push 10.84.34.155:5000/contrail-kube-manager:4.0.0.0-3016
 
