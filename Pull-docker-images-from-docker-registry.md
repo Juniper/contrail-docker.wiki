@@ -1,6 +1,9 @@
 Here is the step by step guide to pull docker images from docker registry
 
 * Follow https://github.com/Juniper/contrail-docker/wiki/Configure-docker-service-to-use-insecure-registry to configure docker with insecure registry
+
+* Follow https://github.com/Juniper/contrail-docker/wiki/How-to-browse-docker-registry-to-list-images-and-image-tags-(or-versions) to list available images and versions
+
 * Run below command to pull the image from registry - in this example, I use the registry 10.84.34.155:5000
 
 ```
