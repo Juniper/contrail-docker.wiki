@@ -2,7 +2,7 @@ Sometimes developers have to create or update an image from running container an
 
 This is a step by step guide to create an image from locally runnning container and push it to the registry 10.84.34.155:5000.
 
-* Follow https://github.com/Juniper/contrail-docker/wiki/Push-local-container-image-to-a-docker-registry to configure docker with insecure registry (Step 1 in this url)
+* Follow https://github.com/Juniper/contrail-docker/wiki/Configure-docker-service-to-use-insecure-registry to configure docker with insecure registry
 * Take a snapshot of running container
 
 ```
