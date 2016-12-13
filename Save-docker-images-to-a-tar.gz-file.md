@@ -5,8 +5,8 @@ This is a step by step guide to save an image from a docker node.
 * Verify that the image you want to save is there in local docker node
 
 ```
-$  docker images | grep contrail-kube-manager-u16.04
-10.84.34.155:5000/contrail-kube-manager-u16.04   4.0.0.0-3016        d25f53797564        4 days ago          346.6 MB
+$  docker images | grep contrail-analyticsdb-u14.04
+10.84.34.155:5000/contrail-analyticsdb-u14.04    4.0.0.0-3016        122ef41ca05a        4 days ago          912.1 MB
 
 ```
 *  Save the image to a tar.gz file
