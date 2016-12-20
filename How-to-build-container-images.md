@@ -1,4 +1,3 @@
-## Description
 This step by step guide walk you through building container images using "make" command.
 
 ## Requirements on container build machine
@@ -10,7 +9,7 @@ This step by step guide walk you through building container images using "make" 
 * make save: Build the container images and save them in location specified with CONTAINER_SAVE_LOCATION as tar.gz files
 * make push: Build the container images and push them to the registry specified with CONTAINER_REGISTRY.
 
-## Make command accept the following variables while running it.
+## Make command accept the following variables
 * CONTAINER_REGISTRY: Docker registry url to which the containers may be uploaded when use "make push" (Mandatory when use "make push", otherwise not required). E.g CONTAINER_REGISTRY=10.84.34.155:5000
 * CONTRAIL_VERSION: Contrail version (Mandatory). e.g CONTRAIL_VERSION=4.0.0.0-3017
 * CONTRAIL_INSTALL_PACKAGE_CENTOS_TAR_URL: Optional centos contrail-install-packages tgz file url. This is only required when building centos yum repo container as of yet.
