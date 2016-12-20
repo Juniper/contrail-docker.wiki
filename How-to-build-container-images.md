@@ -1,4 +1,4 @@
-This step by step guide walk you through building container images using "make" command.
+This guide walk you through building container images using "make" command.
 
 ## Requirements on container build machine
 * Docker-engine version 1.11.x or newer installed. Please refer https://docs.docker.com/engine/installation/
