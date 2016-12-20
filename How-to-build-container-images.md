@@ -1,12 +1,16 @@
 ## Description
 This step by step guide walk you through building container images using "make" command.
 
-### Make targets 
+## Requirements on container build machine
+* Docker-engine version 1.11.x or newer installed. Please refer https://docs.docker.com/engine/installation/
+* ansible version 2.x installed - http://docs.ansible.com/ansible/intro_installation.html
+
+## Make targets 
 * make all: Build the container images and keep them in local docker - a "docker images" command will show them.
 * make save: Build the container images and save them in location specified with CONTAINER_SAVE_LOCATION as tar.gz files
 * make push: Build the container images and push them to the registry specified with CONTAINER_REGISTRY.
 
-### Make command accept the following variables while running it.
+## Make command accept the following variables while running it.
 * CONTAINER_REGISTRY: Docker registry url to which the containers may be uploaded when use "make push" (Mandatory when use "make push", otherwise not required). E.g CONTAINER_REGISTRY=10.84.34.155:5000
 * CONTRAIL_VERSION: Contrail version (Mandatory). e.g CONTRAIL_VERSION=4.0.0.0-3017
 * CONTRAIL_INSTALL_PACKAGE_CENTOS_TAR_URL: Optional centos contrail-install-packages tgz file url. This is only required when building centos yum repo container as of yet.
@@ -19,7 +23,7 @@ ssh://10.84.5.120/github-build/mainline/3017/ubuntu-14-04/mitaka/contrail-instal
 * CONTAINERS: this is a space separated list of containers to be built - if not specified it default to all containers. 
 e.g make CONTAINERS="controller analyticsdb analytics" CONTAINER_SAVE_LOCATION=/opt/container_images/ save - this command will build controller, analytics and analyticsdb containers save it under /opt/container_images/
 
-### Examples: 
+## Examples: 
 * Below command build all containers and keep in the docker - docker images command will show them.
 
 make CONTRAIL_VERSION=4.0.0.0-3017 CONTRAIL_INSTALL_PACKAGE_CENTOS_TAR_URL=http://10.84.5.120/github-build/mainline/3017/centos71/mitaka/contrail-install-packages_4.0.0.0-3017-mitaka.tgz CONTRAIL_INSTALL_PACKAGE_TAR_URL=http://10.84.5.120/github-build/mainline/3017/ubuntu-14-04/mitaka/contrail-install-packages_4.0.0.0-3017-mitaka.tgz OS=u14.04 all
