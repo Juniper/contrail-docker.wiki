@@ -61,6 +61,9 @@ root      6168     0  0 04:49 ?        00:00:00 bash
 root      6519  6168  0 04:52 ?        00:00:00 ps -efw
 ```
 
+## See the container startup log 
+[root@harish-centos-test-1 ~]# docker logs controller
+
 ## Services running within specific containers
 
 Please refer [contrail-docker spec](https://github.com/Juniper/contrail-docker/blob/master/specs/contrail-docker.md#containerizing-contrail-services) for details about contrail containers and what services running on which containers.
