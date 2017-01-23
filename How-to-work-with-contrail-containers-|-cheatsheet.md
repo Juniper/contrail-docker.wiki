@@ -16,7 +16,7 @@ a5eb1a8122bc        10.84.34.155:5000/contrail-repo-centos:4.0.0.0-3023         
 ## List *ALL* containers including failed/EXited containers
 
 ```
-$ docker ps
+$ docker ps -a
 CONTAINER ID        IMAGE                                                         COMMAND                  CREATED             STATUS              PORTS               NAMES
 6c0055355c60        10.84.34.155:5000/contrail-kube-manager-u14.04:4.0.0.0-3023   "/bin/sh -c /entrypoi"   14 hours ago        Up 14 hours                             contrail-kube-manager
 348282f24e5b        10.84.34.155:5000/contrail-analytics-u14.04:4.0.0.0-3023      "/bin/sh -c /entrypoi"   14 hours ago        Up 14 hours                             analytics
