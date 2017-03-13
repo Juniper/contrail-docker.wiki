@@ -48,22 +48,74 @@ $ helm install -f <path to custom configuration yaml file> <deployment name> <pa
 
 ```
 @master$ cd contrail-docker
-@master$ helm install -f /root/contrail-values.yaml contrail kubernetes/helm/contrail 
+@master$ helm install -f /root/contrail-values.yaml ctl kubernetes/helm/contrail 
 ```
 
 Note: from above command, you may omit -f /root/contrail-values.yaml if you directly editing values.yaml file inside the chart i.e kubernetes/helm/contrail/
 
 * Check the deployment
 ```
+@master$ helm ls
+NAME	REVISION	UPDATED                 	STATUS  	CHART         	NAMESPACE
+ctl 	1      	Mon Mar 13 18:39:00 2017	DEPLOYED	contrail-0.1.0	default
+
+@master $helm status ctl
+LAST DEPLOYED: Mon Mar 13 18:39:00 2017
+NAMESPACE: default
+STATUS: DEPLOYED
+
+RESOURCES:
+==> v1/ConfigMap
+NAME          DATA  AGE
+ctl-contrail  5     59s
+
+==> extensions/v1beta1/DaemonSet
+NAME            DESIRED  CURRENT  READY  NODE-SELECTOR  AGE
+ctl-agent       1        1        1      <none>         59s
+ctl-controller  1        1        1      <none>         59s
+
+
+NOTES:
+Contrail controller and agent pod setup
+
+@master $ kubectl get daemonset --all-namespaces
+NAMESPACE     NAME             DESIRED   CURRENT   READY     NODE-SELECTOR   AGE
+kube-system   ctl-agent        1         1         1         <none>          1m
+kube-system   ctl-controller   1         1         1         <none>          1m
+kube-system   kube-proxy       2         2         2         <none>          3d
 
 ```
+
+
 ## Step 7 - manage contrail using helm chart
 Once you deploy a chart, you can delete the deployment from kubernetes, you can upgrade it et (you cannot deploy that deployment again!!), Even you can rollback to a previous deployment
 
 * Delete contrail deployment from kubernetes
 ```
-@master $helm delete contrail
+@master$ helm delete contrail
+
+@master$ helm ls
+
+@master$ kubectl get daemonset --all-namespaces
+NAMESPACE     NAME             DESIRED   CURRENT   READY     NODE-SELECTOR   AGE
+kube-system   kube-proxy       2         2         2         <none>          3d
+
 ```
+
+* Upgrade (or just redeploy) contrail deployment (you cannot use helm deploy to deploy it again!). Note that helm ls shows the REVISION incremented by one (so deployment revision #2)
+```
+@master$ helm upgrade -f /root/helm-values/contrail.yml ctl contrail
+
+@master$ helm ls
+NAME	REVISION	UPDATED                 	STATUS  	CHART         	NAMESPACE
+ctl 	2      	Mon Mar 13 18:39:00 2017	DEPLOYED	contrail-0.1.0	default
+```
+
+* Rollback to previous version
+```
+@master$ helm rollback ctl 16
+Rollback was a success! Happy Helming!
+
 ## Reference
 * [Install helm](https://github.com/kubernetes/helm/blob/master/docs/install.md)
 * [Using helm](https://github.com/kubernetes/helm/blob/master/docs/using_helm.md)
