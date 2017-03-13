@@ -1,6 +1,7 @@
 ## Step 1: Step docker on all containers with insecure registry in case you use insecure private registry
-This need to be done on **all nodes**
 Follow [use insecure registry](https://github.com/Juniper/contrail-docker/wiki/Configure-docker-service-to-use-insecure-registry)
+
+This need to be done on **all nodes**
 ## Step 2: setup kubernetes
 Follow [Setup Kubernetes wiki](https://github.com/Juniper/contrail-docker/wiki/Setup-basic-kubernetes-cluster) 
 ## Step 3: get contrail-docker code on master node
