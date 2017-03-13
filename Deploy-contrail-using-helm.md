@@ -1,3 +1,5 @@
+## Step 1: Step docker on all containers with insecure registry in case you use insecure private registry
+Follow [use insecure registry](https://github.com/Juniper/contrail-docker/wiki/Configure-docker-service-to-use-insecure-registry)
 ## Step 1 - setup kubernetes
 Follow [Setup Kubernetes wiki](https://github.com/Juniper/contrail-docker/wiki/Setup-basic-kubernetes-cluster) 
 ## Step 2 - get contrail-docker code
@@ -43,12 +45,12 @@ Note that above command will not try to install tiller (because of --client-only
 
 ## Step 7 - deploy contrail chart - run helm deploy from the master
 ```
-$ helm install -f <path to custom configuration yaml file> <deployment name> <path to chart>
+$ helm install -f <path to custom configuration yaml file> --name <deployment name> <path to chart>
 ```
 
 ```
 @master$ cd contrail-docker
-@master$ helm install -f /root/contrail-values.yaml ctl kubernetes/helm/contrail 
+@master$ helm install -f /root/contrail-values.yaml --name ctl kubernetes/helm/contrail 
 ```
 
 Note: from above command, you may omit -f /root/contrail-values.yaml if you directly editing values.yaml file inside the chart i.e kubernetes/helm/contrail/
