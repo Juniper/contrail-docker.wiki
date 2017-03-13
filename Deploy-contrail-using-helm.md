@@ -1,3 +1,6 @@
+## Recommendation
+* Use ubuntu 16.04 based base hosts
+* Use ubuntu 16.04 based containers (set osRelease as u16.04 within values.yaml which is default)
 ## Step 1: Setup all hosts
 * Step docker on all containers with insecure registry in case you use insecure private registry
 Follow [use insecure registry](https://github.com/Juniper/contrail-docker/wiki/Configure-docker-service-to-use-insecure-registry)
@@ -92,6 +95,10 @@ kube-system   kube-proxy       2         2         2         <none>          3d
 
 ```
 
+## Step 9: Install contrail-kube-cni on all compute nodes
+Note: This step will go away once we move to golang based cni plugin.
+
+Get contrail-kube-cni rpm or deb packages and install it on all compute nodes.
 
 ## Step 9: manage contrail using helm chart
 Once you deploy a chart, you can delete the deployment from kubernetes, you can upgrade it et (you cannot deploy that deployment again!!), Even you can rollback to a previous deployment
