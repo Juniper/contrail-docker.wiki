@@ -1,12 +1,12 @@
 ## Step 1: Step docker on all containers with insecure registry in case you use insecure private registry
 Follow [use insecure registry](https://github.com/Juniper/contrail-docker/wiki/Configure-docker-service-to-use-insecure-registry)
-## Step 1 - setup kubernetes
+## Step 2: setup kubernetes
 Follow [Setup Kubernetes wiki](https://github.com/Juniper/contrail-docker/wiki/Setup-basic-kubernetes-cluster) 
-## Step 2 - get contrail-docker code
+## Step 3: get contrail-docker code
 ```
 git clone git@github.com:Juniper/contrail-docker.git
 ```
-## Step 3 - Setup tiller as a pod in kubernetes
+## Step 4: Setup tiller as a pod in kubernetes
 * Tiller manifest is there in contrail-docker/kubernetes/manifests/tiller.yaml, use kubectl from kubernetes master node to setup tiller
 ```
 @master$ cd contrail-docker/kubernetes/manifests
@@ -24,18 +24,18 @@ kube-system   tiller-deploy    1         1         1            1           3d
 @master$ kubectl get pods --all-namespaces | grep tiller
 kube-system   tiller-deploy-753734934-p2lc6         1/1       Running             1          3d
 ```
-## Step 4 - install helm
+## Step 5: install helm
 * Download [helm binaries](https://kubernetes-helm.storage.googleapis.com/helm-canary-linux-amd64.tar.gz)
 * Untar it and copy helm binary to your path - like /usr/local/bin
 
-## Step 5 - initialize helm
+## Step 6: initialize helm
 Run below command from kube master. 
 ```
 @master $ helm init --client-only
 ```
 Note that above command will not try to install tiller (because of --client-only). You can also use below command to install tiller, BUT helm install tiller on non-host network which need cni to be setup, and thus you cannot use helm to install contrail. So we do not want helm init to install tiller.
 
-## Step 6 - Create a custom values yaml file with your settings
+## Step 7: Create a custom values yaml file with your settings
  Refer kubernetes/helm/contrail/values.yaml. You may even update values.yaml file there, or can create a different yaml file and refer it when do helm deploy.
 
 * Edit values.yaml (or any other name in your choice) and update below values (or more if you need any other configurations to be updated - refer values.yaml which is documented well with available configurations
@@ -43,7 +43,7 @@ Note that above command will not try to install tiller (because of --client-only
   * imageRepo - docker registry 
   * global.*_list - any controller_list, analytics_list etc need to be udpated 
 
-## Step 7 - deploy contrail chart - run helm deploy from the master
+## Step 8: deploy contrail chart - run helm deploy from the master
 ```
 $ helm install -f <path to custom configuration yaml file> --name <deployment name> <path to chart>
 ```
@@ -89,7 +89,7 @@ kube-system   kube-proxy       2         2         2         <none>          3d
 ```
 
 
-## Step 7 - manage contrail using helm chart
+## Step 9: manage contrail using helm chart
 Once you deploy a chart, you can delete the deployment from kubernetes, you can upgrade it et (you cannot deploy that deployment again!!), Even you can rollback to a previous deployment
 
 * Delete contrail deployment from kubernetes
