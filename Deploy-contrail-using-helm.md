@@ -115,7 +115,7 @@ ctl 	2      	Mon Mar 13 18:39:00 2017	DEPLOYED	contrail-0.1.0	default
 ```
 @master$ helm rollback ctl 16
 Rollback was a success! Happy Helming!
-
+```
 ## Reference
 * [Install helm](https://github.com/kubernetes/helm/blob/master/docs/install.md)
 * [Using helm](https://github.com/kubernetes/helm/blob/master/docs/using_helm.md)
