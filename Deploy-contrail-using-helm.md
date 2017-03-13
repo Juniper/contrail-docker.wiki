@@ -113,7 +113,7 @@ ctl 	2      	Mon Mar 13 18:39:00 2017	DEPLOYED	contrail-0.1.0	default
 
 * Rollback to previous version
 ```
-@master$ helm rollback ctl 16
+@master$ helm rollback ctl 1
 Rollback was a success! Happy Helming!
 ```
 ## Reference
