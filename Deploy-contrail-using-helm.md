@@ -1,10 +1,11 @@
 ## Step 1: Step docker on all containers with insecure registry in case you use insecure private registry
+This need to be done on **all nodes**
 Follow [use insecure registry](https://github.com/Juniper/contrail-docker/wiki/Configure-docker-service-to-use-insecure-registry)
 ## Step 2: setup kubernetes
 Follow [Setup Kubernetes wiki](https://github.com/Juniper/contrail-docker/wiki/Setup-basic-kubernetes-cluster) 
-## Step 3: get contrail-docker code
+## Step 3: get contrail-docker code on master node
 ```
-git clone git@github.com:Juniper/contrail-docker.git
+@master$ git clone git@github.com:Juniper/contrail-docker.git
 ```
 ## Step 4: Setup tiller as a pod in kubernetes
 * Tiller manifest is there in contrail-docker/kubernetes/manifests/tiller.yaml, use kubectl from kubernetes master node to setup tiller
