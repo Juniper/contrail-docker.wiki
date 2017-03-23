@@ -55,7 +55,7 @@ Using an example release as 4.0.0.0 and Version as 3045.
 
 
 ## Cloud Distribution Structure:
-#### contrail-docker-cloud_4.0.0.0-3045-mitaka.tgz (10)
+#### contrail-cloud-docker_4.0.0.0-3045-mitaka.tgz (10)
     |---- contrail-puppet-4.0.0.0-3048-mitaka.tar.gz (11)
     |---- contrail-docker-networking_4.0.0.0-3045.tgz (1)
     |---- contrail-cloud-dependents_4.0.0.0-3045.tgz (12)
