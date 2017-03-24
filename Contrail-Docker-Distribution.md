@@ -92,7 +92,6 @@ Wrapper TGZ Containing below tgzs
 
 #### 2) contrail-docker-images_4.0.0.0-3045.tgz   
 Contains below docker images + ansible code used by SM  
-contrail-ansible-4.0.0.0-3045.tar.gz (ansible code used by SM)  
 contrail-controller-u14.04-4.0.0.0-3045.tar.gz  
 contrail-analytics-u14.04-4.0.0.0-3045.tar.gz  
 contrail-agent-u14.04-4.0.0.0-3045.tar.gz   
@@ -101,14 +100,19 @@ contrail-analyticsdb-u14.04-4.0.0.0-3045.tar.gz
 
 #### 3) contrail-networking-tools_4.0.0.0-3045.tgz  
 Contrail tools used to provision docker, vrouter etc  
-Contains 
-contrail-ansible-4.0.0.0-3045.tar.gz  
+Contains  
+* contrail-ansible-4.0.0.0-3045.tar.gz  
 
 #### 4) contrail-ansible-4.0.0.0-3045.tar.gz
 Contains External ansible code used by SM to trigger docker/node role provisioning.
 
-#### 5) contrail-vrouter-packages_4.0.0.0-3045.tgz
-Contains contrail packages required to install contrail vrouter role
+#### 5) contrail-vrouter-packages_4.0.0.0-3045.tgz  
+Contains contrail packages required to install below provided list of packages  
+* contrail-vrouter-3.13.0-106-generic  (Based on Recommended Kernel version)  
+* contrail-vrouter-dkms  
+* contrail-vrouter-dpdk  
+* contrail-vrouter-dpdk-init  
+* contrail-openstack-vrouter  
 
 #### 6) vrouter-openstack-extra_4.0.0.0-3045-mitaka.tgz  
 Dependent packages from Openstack Repo which are required to install contrail vrouter role.  
