@@ -120,8 +120,10 @@ Contains contrail packages required to install below provided list of packages
 * contrail-openstack-vrouter  
 
 #### 6) vrouter-openstack-extra_4.0.0.0-3045-mitaka.tgz  
-Dependent packages from Openstack Repo which are required to install contrail vrouter role.  
+Dependent packages from Openstack Repo which are required to install contrail vrouter role. 
 This TGZ is tagged with SKU name as it contains packages from relevant SKU. In this case, it contains packages from Openstack Mitaka repo  
+Note: In Networking distribution, these packages are expected to be provided by User and this TGZ serves as a reference. 
+
 
 #### 7) contrail-openstack-networking_4.0.0.0-3045.tgz
 Openstack packages created or rebuilt by contrail and are required to install contrail-openstack role  
@@ -137,7 +139,8 @@ Contains contrail packages required to install contrail neutron plugin role
 
 #### 9) neutron-plugin-contrail-openstack-extra_4.0.0.0-3045-mitaka.tgz  
 Dependent packages from Openstack Repo which are required to install contrail neutron plugin role.  
-This TGZ is tagged with SKU name as it contains packages from relevant SKU. In this case, it contains packages from Openstack Mitaka repo
+This TGZ is tagged with SKU name as it contains packages from relevant SKU. In this case, it contains packages from Openstack Mitaka repo  
+Note: In Networking distribution, these packages are expected to be provided by User and this TGZ serves as a reference. 
 
 #### 10) contrail-networking-thirdparty_4.0.0.0-3045.tgz  
 Thirparty packages required to install contrail vrouter + contrail neutron plugin  
