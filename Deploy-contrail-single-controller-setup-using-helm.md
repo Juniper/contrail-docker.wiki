@@ -94,11 +94,6 @@ kube-system   kube-proxy       2         2         2         <none>          3d
 
 ```
 
-## Step 9: Install contrail-kube-cni on all compute nodes
-Note: This step will go away once we move to golang based cni plugin.
-
-Get contrail-kube-cni rpm or deb packages and install it on all compute nodes.
-
 ## Step 9: manage contrail using helm chart
 Once you deploy a chart, you can delete the deployment from kubernetes, you can upgrade it et (you cannot deploy that deployment again!!), Even you can rollback to a previous deployment
 
