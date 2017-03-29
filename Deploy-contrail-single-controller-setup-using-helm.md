@@ -1,4 +1,4 @@
-See [Multi-controller HA setup guide] (https://github.com/Juniper/contrail-docker/wiki/Deploy-contrail-multi-controller-(HA)-setup-using-helm) for HA setup
+See [Multi-controller HA setup guide](https://github.com/Juniper/contrail-docker/wiki/Deploy-contrail-multi-controller-(HA)-setup-using-helm) for HA setup
 ## Recommendation
 * Use ubuntu 16.04 based base hosts
 * Use ubuntu 16.04 based containers (set osRelease as u16.04 within values.yaml which is default)
