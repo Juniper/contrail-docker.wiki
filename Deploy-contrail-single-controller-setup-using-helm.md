@@ -4,8 +4,6 @@
 ## Step 1: Setup all hosts
 * Step docker on all containers with insecure registry in case you use insecure private registry
 Follow [use insecure registry](https://github.com/Juniper/contrail-docker/wiki/Configure-docker-service-to-use-insecure-registry)
-* Make sure /etc/hosts of the nodes have its own hostname added - it should be resolved. This will be added in the contrail-ansible code, but until then we need this setup.
-
 This need to be done on **all nodes**
 ## Step 2: setup kubernetes
 Follow [Setup Kubernetes wiki](https://github.com/Juniper/contrail-docker/wiki/Setup-basic-kubernetes-cluster) 
