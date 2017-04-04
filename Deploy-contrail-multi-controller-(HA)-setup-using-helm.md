@@ -1,3 +1,5 @@
+See [Single-controller setup guide](https://github.com/Juniper/contrail-docker/wiki/Deploy-contrail-single-controller-setup-using-helm) for non-HA, single controller setup
+
 ## Recommendation
 * Use ubuntu 16.04 based base hosts
 * Use ubuntu 16.04 based containers (set osRelease as u16.04 within values.yaml which is default)
