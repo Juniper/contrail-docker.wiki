@@ -7,11 +7,11 @@ Contrail components - Contrail Controller, Contrail Analytics, Contrail Analytic
 Follow [Docker Networking Distribution](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution:---Contents-and-Usage) and setup the necessary environment from Contrail Networking Distribution
 
 # OSP-Director Overcloud
-Spawn an `overcloud` with native openstack services, excluding contrail roles - Contrail vRouter and Contrail Neutron plugin using OSP-Director provisioning.  
-At the end of this step, A keystone server and Rabbitmq cluster should be active and working
+Spawn an `overcloud` stack with native openstack servicesusing OSP-Director provisioning i.e excluding contrail roles - Contrail vRouter and Contrail Neutron plugin.  
+At the end of this step, A keystone server and Rabbitmq cluster should be active and working plus other services installed/provisioned by OSP-D.
 
 # Bring up Contrail Docker Containers
-Follow instructions specified in [Manually provisioning contrail networking docker](https://github.com/Juniper/contrail-server-manager/wiki/Manually-provisioning-contrail-networking-docker-container-package#table-of-contents) to bring 
+Follow instructions specified in [Manually provisioning contrail networking docker](https://github.com/Juniper/contrail-server-manager/wiki/Manually-provisioning-contrail-networking-docker-container-package#table-of-contents) to bring up Contrail Docker containers  
 1. Contrail Controller Docker  
 2. Contrail Analytics Docker  
 3. Contrail AnalyticsDB Docker
