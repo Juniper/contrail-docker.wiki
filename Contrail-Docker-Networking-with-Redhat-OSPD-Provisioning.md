@@ -17,4 +17,4 @@ Follow instructions specified in [Manually provisioning contrail networking dock
 3. Contrail AnalyticsDB Docker
 
 # OSP-Director Overcloud with Contrail
-After updating OSP-D heat templates with Contrail Controller/Analytics/AnalyticDB information, Scale the Overcloud stack with contrail-neutron-plugin and contrail-vrouter. 
+Update OSP-D heat templates with Contrail Controller/Analytics/AnalyticDB information and Scale up the `Overcloud` stack with contrail-neutron-plugin and contrail-vrouter information. 
