@@ -2,8 +2,9 @@
 This Document explains how to bring up Contrail in a Redhat OSP-Director provisioning system manually.
 
 # Contrail Networking Distribution and Repo Configuration
-Contrail components - Contrail Controller, Contrail Analytics, Contrail AnalyticsDB are provided as Docker container images while Contrail vRouter and Contrail Neutron plugin are provided as rpm packages for easy integration.
-[Docker Networking Distribution](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution:---Contents-and-Usage) explains how to setup a contrail repo from Contrail Networking Distribution
+Contrail components - Contrail Controller, Contrail Analytics, Contrail AnalyticsDB are provided as Docker container images while Contrail vRouter and Contrail Neutron plugin are provided as rpm packages for easy integration.  
+
+Follow [Docker Networking Distribution](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution:---Contents-and-Usage) and setup the necessary environment from Contrail Networking Distribution
 
 # OSP-Director Overcloud
 Spawn an `overcloud` with native openstack services, excluding contrail roles - Contrail vRouter and Contrail Neutron plugin using OSP-Director provisioning.  
