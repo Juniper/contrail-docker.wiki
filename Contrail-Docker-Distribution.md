@@ -183,12 +183,6 @@ Packages from Openstack repo needed to install Openstack role
 This TGZ is tagged with SKU name as it contains packages from relevant SKU. In this case, it contains packages from Openstack Mitaka repo  
 
 #### 17) contrail-cloud-dependents_4.0.0.0-3045.tgz  
-Dependent packages from Ubuntu upstream repos (trusty, trusty-updates, trusty-security) required for installing  
-1) contrail vrouter   
-2) neutron plugin  
-3) Openstack role   
+Dependent packages from Ubuntu upstream repos (trusty, trusty-updates, trusty-security) required for installing   
+1) Openstack role   
 
-It will also have upstream packages required for below  
-1. Kernel upgrade dependents  
-2. Docker-Engine dependents  
-3. Ansible dependents  
