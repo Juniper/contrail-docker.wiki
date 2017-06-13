@@ -9,7 +9,10 @@ Below steps need to be done on all docker nodes
   * edit the file /etc/default/docker and update DOCKER_OPTS e.g "DOCKER_OPTS='--insecure-registry 10.84.34.155:5000' "
 * In Centos
   * Edit the file /etc/sysconfig/docker and update "OPTIONS" variable. e.g "OPTIONS="--insecure-registry 10.84.34.155:5000"
+* In xenial
+  * Edit /etc/docker/daemon.json and update the key "insecure-registries". e.g. {
+  "insecure-registries" : ["10.84.34.155:5000"]
+}
 * restart docker ("service docker restart)
-
 
 
