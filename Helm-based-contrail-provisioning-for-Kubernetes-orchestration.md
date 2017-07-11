@@ -1,6 +1,6 @@
 ## Helm
 
-Helm is a tool that helps install and manage kubernetes applications. Good analogy would be apt/yum/brew tools 
+Helm is a tool that helps package, install and manage kubernetes applications. Good analogy would be apt/yum/brew tools 
 
 ### Terminologies in Helm
 * Helm - manages charts
