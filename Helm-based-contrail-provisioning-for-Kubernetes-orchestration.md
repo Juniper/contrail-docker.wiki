@@ -42,6 +42,16 @@ contrail/
 
 The below installation guide assumes that you have already brought up a kubernetes cluster by following the standard instructions given by kubernetes project
 
+## Software versions
+
+Software version used in this installation guides are
+
+| Software      | Versions   |
+| _____________ | :________: |
+| Helm          | v2.4.0     |
+| Kubernetes    | v1.7.0     |
+| Docker        | 1.11.2     |
+| Contrail      | 4.0.0.0-20 |
 
 ## Installation guide (Helm + Contrail)
 
@@ -84,3 +94,5 @@ The below installation guide assumes that you have already brought up a kubernet
 ## Troubleshooting
 
 ## FAQ
+
+## Refernces
