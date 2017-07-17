@@ -47,7 +47,7 @@ The below installation guide assumes that you have already brought up a kubernet
 Software version used in this installation guides are
 
 | Software      | Versions   |
-| _____________ | :________: |
+| ------------- | :--------: |
 | Helm          | v2.4.0     |
 | Kubernetes    | v1.7.0     |
 | Docker        | 1.11.2     |
