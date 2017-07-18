@@ -48,7 +48,7 @@ Software version used in this installation guides are
 
 | Software      | Versions   |
 | ------------- | :--------: |
-| Helm          | v2.4.0     |
+| Helm          | v2.4.2     |
 | Kubernetes    | v1.7.0     |
 | Docker        | 1.11.2     |
 | Contrail      | 4.0.0.0-20 |
@@ -56,7 +56,7 @@ Software version used in this installation guides are
 ## Installation guide (Helm + Contrail)
 
 * Download Helm  
-	* Use this [link](https://storage.googleapis.com/kubernetes-helm/helm-v2.4.0-linux-amd64.tar.gz) to downlod the helm client
+	* Use this [link](https://storage.googleapis.com/kubernetes-helm/helm-v2.4.2-linux-amd64.tar.gz) to downlod the helm client
 	* Unpack it using the below command
 		```bash
 	    tar -zxvf helm-v2.0.0-linux-amd64.tgz
@@ -80,13 +80,13 @@ Software version used in this installation guides are
     kubectl create clusterrolebinding contrail-manager --clusterrole=cluster-admin --serviceaccount=kube-system:default
     ```
 * Edit the values.yaml file, please refer the [input to the values file section](#input-to-the-values-file) for more details on various variables defined
-	```bash
+   ```bash
     cd ../helm
     vi contrail/values.yaml
    ```
 * Install contrail charts using the below command
-	```bash
-    helm install -f --name <deployment name> <path to chart>
+    ```bash
+    helm install --name <deployment name> <path to chart>
     ```
 
 ## Input to the values file
