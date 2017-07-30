@@ -59,7 +59,7 @@ Software version used in this installation guides are
 	* Use this [link](https://storage.googleapis.com/kubernetes-helm/helm-v2.4.2-linux-amd64.tar.gz) to downlod the helm client
 	* Unpack it using the below command
 		```bash
-	    tar -zxvf helm-v2.0.0-linux-amd64.tgz
+	    tar -zxvf helm-v2.4.2-linux-amd64.tgz
         mv linux-amd64/helm /usr/local/bin/helm
     	```
 * Download contrail related charts and manifests
