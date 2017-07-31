@@ -91,6 +91,33 @@ Software version used in this installation guides are
 
 ## Input to the values file
 
+| Input variable | Optional/Mandatory | default | Sample Values  |        Description          |
+| -------------- | :----------------: | :-----: | :------------: | :-------------------------: |
+| contrailVersion | Mandatory | - | 4.0.0.0-20 | Version of the contrail software which needs to be installed |
+| hostOs | Optional | ubuntu16.04 | centos7/ubuntu | host operating system distribution |
+| containerOsRelease | Mandatory | - | ubuntu14.04/ubuntu16.04/centos7 | Contrail container release which you will be using for the setup |
+| imageRepo | Optional | - | 10.84.5.71:5000 | The docker registry ip:port where you are hosting the contrail containers |
+| global.controller_nodes |  Mandatory | - | 1.1.1.1 | List(yaml format list) of nodes where you would like the contrail-controller to be hosted |
+| global.analyticsdb_nodes | Optional | - | 2.2.2.2 | If your analytics has to be on a different node than contrail-controller then provide your analytics node address |
+| global.analytics_nodes | Optional | - | 3.3.3.3 | If your analyticsdb has to be on a different node than contrail-controller then provide your analyticsdb node address |
+| global.cloud_orchestrator | Mandatory | - | kubernetes/openshift | Orchestrator for which contrail is being installed |
+| webui.http_listen_port | Optional | 8080 | 8080 | insecure port for contrail webui |
+| webui.https_listen_port | Optional | 8143 | 8143 | secure port for contrail webui |
+| agent.vrouter_physical_interface | Mandatory | - | eth0 | Name of the compute interface on which the vhost0 needs to be swapped for the vrouter agent |
+| controllerImageName | Optional | - | contrail-controller-ubuntu-16.04:4.0.0.0-20 | If docker registry is not set then give the full name of the controller docker image which is loaded locally |
+| analyticsImageName | Optional | - | contrail-analytics-ubuntu-16.04:4.0.0.0-20 | If docker registry is not set then give the full name of the analytics docker image which is loaded locally |
+| analyticsdbImageName | Optional | - | contrail-analyticsdb-ubuntu-16.04:4.0.0.0-20 | If docker registry is not set then give the full name of the analyticsdb docker image which is loaded locally |
+| kubeManagerImageName | Optional | - | contrail-kube-manager-ubuntu-16.04:4.0.0.0-20 | If docker registry is not set then give the full name of the kubemanager docker image which is loaded locally |
+| agentImageName | Optional | - | contrail-agent-ubuntu-16.04:4.0.0.0-20 | If docker registry is not set then give the full name of the agent docker image which is loaded locally |
+| compilerImageName | Optional | - | contrail-vrouter-compiler-centos7:4.0.0.0-20 | If docker registry is not set then give the full name of the vrouter-compiler docker image which is loaded locally. This is only needed for centos host operating system |
+| kubernetes_api_server | Optional | controller_ip | 10.84.18.8 | If contrail controller node is differnet then the k8s master node, then give the k8s api server ip |
+| cluster_name | Optional | k8s-default | k8s-default | Name of the kubernetes cluster being provisioned |
+| kubernetes_access_token | Mandatory | "" | qyzxkytry | Access token to connect to kubernetes API server |
+| kubernetes_pod_subnets | Optional | 10.32.0.0/12 | 10.87.45.0/24 | Pod subnet for kubernetes cluster |
+| kubernetes_service_subnets | Optional | 10.96.0.0/12 | 10.87.46.0/24 | Service subnet for kubernetes cluster, it should match exactly to --service-cluster-ip-range arg of kube-api-server |
+| kubernetes_cluster_project | Optional | "{'domain': 'default-domain', 'project': 'default'}" | "{'domain': 'default-domain', 'project': 'default'}" | cluster project to be used by contrail for k8s cluster |
+| kubernetes_public_fip_pool | Optional | "" | "{'domain': 'domain-name', 'project': 'project-name', 'network': 'network-name',     'name': 'fip-pool-name' }" | Kubernetes FloatingIpPool to be used for service/ingress for external access |
+
 ## Troubleshooting
 
 ## FAQ
