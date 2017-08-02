@@ -125,7 +125,7 @@ Software version used in this installation guides are
 #### What if we don't have a docker registry and are working with locally loaded docker images?
 
 ```
-In values.yaml file comment out the imageRepo and give the full image names respectively for the below variables.
+In values.yaml file comment out the imageRepo variable and give the full image names respectively for the below variables.
 controllerImageName
 analyticsImageName
 analyticsdbImageName
