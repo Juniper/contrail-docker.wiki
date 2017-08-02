@@ -122,4 +122,16 @@ Software version used in this installation guides are
 
 ## FAQ
 
+#### What if we don't have a docker registry and are working with locally loaded docker images?
+
+```
+In values.yaml file comment out the imageRepo and give the full image names respectively for the below variables.
+controllerImageName
+analyticsImageName
+analyticsdbImageName
+kubeManagerImageName
+agentImageName
+compilerImageName
+```
+
 ## Refernces
