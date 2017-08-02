@@ -92,7 +92,7 @@ Software version used in this installation guides are
 ## Input to the values file
 
 | Input variable | Optional/Mandatory | default | Sample Values  |        Description          |
-| -------------- | :----------------: | :-----: | :------------: | :-------------------------: |
+| ------ | :----------------: | :-----: | :------------: | :-------------------------: |
 | contrailVersion | Mandatory | - | 4.0.0.0-20 | Version of the contrail software which needs to be installed |
 | hostOs | Optional | ubuntu16.04 | centos7/ubuntu | host operating system distribution |
 | containerOsRelease | Mandatory | - | ubuntu14.04/ubuntu16.04/centos7 | Contrail container release which you will be using for the setup |
