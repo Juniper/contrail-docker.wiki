@@ -4,7 +4,7 @@ Openstack-helm project greatly helps in enabling the user to easily manage the l
 
 ### Pre-requisites
  * MX/vMX gateway for connecting overlay pods to underlay pods
- * Contrail containers
+ * Download contrail containers from this [download site](http://www.juniper.net/support/downloads/?p=contrail#sw)
 
 ## Software versions
 
