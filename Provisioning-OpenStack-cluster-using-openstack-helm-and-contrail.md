@@ -68,12 +68,14 @@ opencontrail:
 ```
 * On compute nodes execute the below command
 ``` bash
-mkdir -p /var/lib/nova/instances```
+mkdir -p /var/lib/nova/instances
+```
 * Start helm repo
 ``` bash
 helm serve &
 helm repo add local http://localhost:8879/charts
-Make ```
+Make 
+```
 * Install openstack-helm charts
 ``` bash
 helm install --name mariadb --set development.enabled=true local/mariadb --namespace=openstack
