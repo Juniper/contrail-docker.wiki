@@ -39,7 +39,10 @@ Openstack-helm project greatly helps in enabling the user to easily manage the l
 * You should successfully be able to ping the kube-dns pod ip
 
 ## Installing openstack-helm charts
-* kubectl update -f https://raw.githubusercontent.com/openstack/openstack-helm/master/tools/kubeadm-aio/assets/opt/rbac/dev.yaml
+* Create a cluster-admin roles access using the below command
+``` bash
+kubectl update -f https://raw.githubusercontent.com/openstack/openstack-helm/master/tools/kubeadm-aio/assets/opt/rbac/dev.yaml
+```
 * Label nodes , use the below command replace the node name according to your setup
   ``` bash
   kubectl label node 5b6s14 openstack-control-plane=enabled 
