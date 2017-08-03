@@ -43,7 +43,7 @@ Openstack-helm project greatly helps in enabling the user to easily manage the l
 ``` bash
 kubectl update -f https://raw.githubusercontent.com/openstack/openstack-helm/master/tools/kubeadm-aio/assets/opt/rbac/dev.yaml
 ```
-* Label nodes , use the below command replace the node name according to your setup
+* Use the below command to label node, replace the node name according to your setup
 ``` bash
 kubectl label node 5b6s14 openstack-control-plane=enabled
 kubectl label node 5b6s16 openstack-compute-node=enabled
