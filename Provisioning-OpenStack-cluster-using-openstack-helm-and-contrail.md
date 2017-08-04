@@ -69,6 +69,7 @@ opencontrail:
 * On compute nodes execute the below command
 ``` bash
 mkdir -p /var/lib/nova/instances
+```
 * Install sigil binary and generate the secret
 ``` bash
 curl -L https://github.com/gliderlabs/sigil/releases/download/v0.4.0/sigil_0.4.0_Linux_x86_64.tgz | sudo tar -zxC /usr/local/bin
