@@ -142,6 +142,8 @@ kubectl get secret -n kube-system | grep default
 <Sample output>
 root@k8s-node-0:~# kubectl get secret -n kube-system | grep default
 default-token-k3zjk                      kubernetes.io/service-account-token   3         1d
+
+
 Execute the below command to get the token output, secret-name is the name of the secret which you got from the above command. In this case it is default-token-k3zjk
 kubectl describe secret <secret-name> -n kube-system | grep token:
 <sample output>
