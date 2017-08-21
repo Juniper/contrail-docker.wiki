@@ -134,4 +134,19 @@ agentImageName
 compilerImageName
 ```
 
+#### How to get the kubernetes_access_token?
+
+```
+Execute the below command to get the secret name
+kubectl get secret -n kube-system | grep default
+<Sample output>
+root@k8s-node-0:~# kubectl get secret -n kube-system | grep default
+default-token-k3zjk                      kubernetes.io/service-account-token   3         1d
+Execute the below command to get the token output, secret-name is the name of the secret which you got from the above command. In this case it is default-token-k3zjk
+kubectl describe secret <secret-name> -n kube-system | grep token:
+<sample output>
+root@k8s-node-0:~# kubectl describe secret default-token-k3zjk -n kube-system | grep token:
+token:          eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJrdWJlLXN5c3RlbSIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VjcmV0Lm5hbWUiOiJkZWZhdWx0LXRva2VuLWszemprIiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZXJ2aWNlLWFjY291bnQubmFtZSI6ImRlZmF1bHQiLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlcnZpY2UtYWNjb3VudC51aWQiOiJjYTI1NTliZi04NTQ2LTExZTctYTY5ZS0wMmQ5MmVkOTk0YzAiLCJzdWIiOiJzeXN0ZW06c2VydmljZWFjY291bnQ6a3ViZS1zeXN0ZW06ZGVmYXVsdCJ9.ejccedqWkI8qBrADC8H1wOTxQcEroCJ8MOfrmfqE9OZJQBrsO0DI-NmfiWeVMPhziW4DfIB_TeaG-S9tnp0vR3kjC4dEwyW5o8MQHMMOdAkF0XgzWYj8FJSRglUCXhbvXuPDoy-_BWYIGErOB_h5NAfobNf6IxwC8JJTpH8IAtfPJSyLKeJmK19kD3cul4p2Kgi1eRXUHXuuojEXtqgAV9o1FZt7n1GsypiaJ1ymPRJGMel9IEC91dfib1sZyJRpDYChcno9Y0YvZel4HYwR0SP4JemvK4zhwT-btIejicGztZsnq9jXoa8Q6vdbK5mxIrT8PGmWipOAkccX6TEFNg
+``
+
 ## Refernces
