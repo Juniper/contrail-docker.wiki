@@ -14,7 +14,7 @@ When Contrail resources are packaged as helm charts and deployed on a kubernetes
 
 1. Versioning deployments
 2. packaging the charts
-3. Deloy delete, upgrade and possibly rollback of kubernetes application
+3. Deploy delete, upgrade and possibly rollback of kubernetes application
 
 ### Contrail helm chart structure
 
