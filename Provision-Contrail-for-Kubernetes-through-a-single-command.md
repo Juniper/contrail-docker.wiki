@@ -1,5 +1,3 @@
-# Provision Contrail for Kubernetes through a single command
-
 ## Supported Versions
 
 | Software      | Versions   |
