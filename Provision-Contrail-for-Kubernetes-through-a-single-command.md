@@ -29,7 +29,7 @@ ___
   ``` bash
   vim contrail-host-ubuntu.yaml
   ```
-3. Edit the below variables in configmap and change it according to your setup. Mandatory variables which you have to change are: `config_nodes` `controller_nodes` `analytics_nodes` `analyticsdb_nodes` `api_server`
+3. Edit the below variables in configmap and change it according to your setup. Mandatory variables which has to be changed are: `config_nodes` `controller_nodes` `analytics_nodes` `analyticsdb_nodes` `api_server`
   ``` yaml
   data:
   global-config: |-
