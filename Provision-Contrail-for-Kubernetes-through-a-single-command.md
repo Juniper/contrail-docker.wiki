@@ -69,7 +69,7 @@ ___
 #  effect: NoSchedule
   ``` 
 5. Deploy contrail using the below command
-  ``` console
+  ``` bash
   kubectl apply -f contrail-host-ubuntu.yaml
   ``` 
 ___
@@ -79,7 +79,7 @@ ___
 1. How to check if contrail pods are running?
 ``` console
 Use below command to list the contrail pods
-# kubectl get pods -n kube-system -o wide | grep contrail
+kubectl get pods -n kube-system -o wide | grep contrail
 ```
 
 2. What if contrail-agent pod is not seen?
