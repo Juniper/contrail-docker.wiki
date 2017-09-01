@@ -1,0 +1,96 @@
+# Provision Contrail for Kubernetes through a single command
+
+## Supported Versions
+
+| Software      | Versions   |
+| ------------- | :--------: |
+| Kubernetes    | > v1.6.0   |
+| Docker        | 1.11.0 - 1.13.0   |
+| Operating System | Ubuntu 16.04 |
+
+___
+
+## Prerequisites
+
+1. Kubernetes cluster should be up and running
+
+2. Git Clone the contrail-docker repository
+  ``` bash
+  git clone https://github.com/Juniper/contrail-docker.git -b R4.0
+  ```
+___
+
+## Steps to provision contrail
+
+1. Go to directory contrail-docker/kubernetes/manifests/
+  ``` bash
+  cd contrail-docker/kubernetes/manifests/
+  ```
+
+2. Edit contrail-host-ubuntu.yaml file using your favorite editor, in this case we are using vim
+  ``` bash
+  vim contrail-host-ubuntu.yaml
+  ```
+3. Edit the below variables in configmap and change it according to your setup. Mandatory variables which you have to change are: `config_nodes` `controller_nodes` `analytics_nodes` `analyticsdb_nodes` `api_server`
+  ``` yaml
+  data:
+  global-config: |-
+    [GLOBAL]
+    cloud_orchestrator = kubernetes
+    sandesh_ssl_enable = False
+    enable_config_service = True
+    enable_control_service = True
+    enable_webui_service = True
+    introspect_ssl_enable = False
+    config_nodes = "10.84.13.7"
+    controller_nodes = 10.84.13.7
+    analytics_nodes = 10.84.13.7
+    analyticsdb_nodes = 10.84.13.7
+  agent-config: |-
+    [AGENT]
+    compile_vrouter_module = True
+    # Optional ctrl_data_network, if different from management
+    # ctrl_data_network = "192.168.10.0/24"
+  kubemanager-config: |-
+    [KUBERNETES]
+    cluster_name = k8s-default
+    cluster_project = {'domain': 'default-domain', 'project': 'default'}
+    cluster_network = {}
+    service_subnets = 10.96.0.0/12
+    pod_subnets = 10.32.0.0/12
+    api_server = 10.84.13.7
+  kubernetes-agent-config: |-
+    [AGENT]
+  ```
+
+4. [OPTIONAL] If it is a single node setup then uncomment the below lines under contrail-agent daemonset
+  ``` yaml
+#tolerations:
+#- key: node-role.kubernetes.io/master
+#  operator: Exists
+#  effect: NoSchedule
+  ``` 
+5. Deploy contrail using the below command
+  ``` console
+  kubectl apply -f contrail-host-ubuntu.yaml
+  ``` 
+___
+
+## FAQ's
+
+1. How to check if contrail pods are running?
+``` console
+Use below command to list the contrail pods
+# kubectl get pods -n kube-system -o wide | grep contrail
+```
+
+2. What if contrail-agent pod is not seen?
+``` console
+So this could be a case where you are having an all in one setup and you have forgot to uncomment the toleration (as mentioned in step4)
+```
+
+3. What if you want to bring up contrail control plane pods on node other than kubernetes master?
+``` console
+Label the node as opencontrail.org/controller=true using the below command
+kubectl label node <node-name> opencontrail.org/controller=true
+```
