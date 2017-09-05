@@ -20,7 +20,7 @@ DOCKER_OPTS='--insecure-registry 10.84.34.155:5000'
     }
 ```
 
-* In denial
+* In xenial
   * Edit /etc/docker/daemon.json and update the key "insecure-registries".   
     e.g.   
 ```
