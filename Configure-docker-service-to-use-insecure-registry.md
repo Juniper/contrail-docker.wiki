@@ -12,7 +12,7 @@ Below steps need to be done on all docker nodes
 DOCKER_OPTS='--insecure-registry 10.84.34.155:5000'
 ```
 * In Centos
-  * Edit the file /etc/sysconfig/docker and update "OPTIONS" variable.   
+  * Edit the file /etc/docker/daemon.json   
     e.g.
 ```
     {
