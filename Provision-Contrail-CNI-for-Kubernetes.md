@@ -26,6 +26,11 @@ ___
 
 2. Kubernetes cluster should be up and running. You can choose any method to install kubernetes. If you are new to kubernetes then please follow the below steps and you will be able to bring up a k8s cluster
    ```bash
+    sudo apt-get install \
+         apt-transport-https \
+         ca-certificates \
+         curl -y 
+
    curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -
    sudo bash -c 'cat <<EOF >/etc/apt/sources.list.d/kubernetes.list
    deb http://apt.kubernetes.io/ kubernetes-xenial main
