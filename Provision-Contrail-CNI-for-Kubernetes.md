@@ -46,7 +46,8 @@ ___
    sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
    sudo chown $(id -u):$(id -g) $HOME/.kube/config
 
-   # If you have multi-node cluster then please copy paste the kubeadm join line on the slave nodes from the stdout of sudo kubeadm init command. It looks like below
+   # If you have multi-node cluster then please copy paste the kubeadm join line on the slave nodes 
+   from the stdout of sudo kubeadm init command. It looks like below
    kubeadm join --token fd554a.97d239c2234d0de352 10.87.65.241:6443
    ```
 
