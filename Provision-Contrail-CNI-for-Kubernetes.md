@@ -32,8 +32,8 @@ ___
    EOF'
    sudo apt-get update -y
    sudo apt-get install -y kubectl
-   sudo apt-get install -y kubelet=1.7.0-00
-   sudo apt-get install -y kubeadm=1.7.0-00
+   sudo apt-get install -y kubelet
+   sudo apt-get install -y kubeadm
 
    sudo kubeadm init --kubernetes-version v1.7.4
    
