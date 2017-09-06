@@ -24,7 +24,26 @@ ___
    sudo iptables -F
    ```
 
-2. Kubernetes cluster should be up and running
+2. Kubernetes cluster should be up and running. You can choose any method to install kubernetes. If you are new to kubernetes then please follow the below steps and you will be able to bring up a k8s cluster
+   ```bash
+   curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -
+   sudo bash -c 'cat <<EOF >/etc/apt/sources.list.d/kubernetes.list
+   deb http://apt.kubernetes.io/ kubernetes-xenial main
+   EOF'
+   sudo apt-get update -y
+   sudo apt-get install -y kubectl
+   sudo apt-get install -y kubelet=1.7.0-00
+   sudo apt-get install -y kubeadm=1.7.0-00
+
+   sudo kubeadm init --kubernetes-version v1.7.4
+   
+   mkdir -p $HOME/.kube
+   sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+   sudo chown $(id -u):$(id -g) $HOME/.kube/config
+
+   # If you have multi-node cluster then please copy paste the kubeadm join line on the slave nodes from the stdout of sudo kubeadm init command. It looks like below
+   kubeadm join --token fd554a.97d239c2234d0de352 10.87.65.241:6443
+   ```
 
 3. Git Clone the contrail-docker repository
   ``` bash
