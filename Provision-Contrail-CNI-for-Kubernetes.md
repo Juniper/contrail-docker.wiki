@@ -18,9 +18,15 @@ ___
 
 ## Prerequisites
 
-1. Kubernetes cluster should be up and running
+1. Stop the ufw service and delete all the iptable rule
+   ```bash
+   sudo service ufw stop
+   sudo iptables -F
+   ```
 
-2. Git Clone the contrail-docker repository
+2. Kubernetes cluster should be up and running
+
+3. Git Clone the contrail-docker repository
   ``` bash
   git clone https://github.com/Juniper/contrail-docker.git -b R4.0
   ```
