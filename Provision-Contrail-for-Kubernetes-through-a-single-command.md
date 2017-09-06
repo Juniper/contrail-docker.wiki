@@ -8,6 +8,14 @@
 
 ___
 
+## VM/Host requirement
+
+1. RAM: 32 GB
+2. vCPU: 8
+3. Disk space: 150 GB
+
+___
+
 ## Prerequisites
 
 1. Kubernetes cluster should be up and running
