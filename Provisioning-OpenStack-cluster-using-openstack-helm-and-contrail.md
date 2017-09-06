@@ -77,7 +77,7 @@ cd helm-toolkit/utils/secret-generator
 ./generate_secrets.sh all `./generate_secrets.sh fsid`
 cd ../../..
 ```
-```
+
 * Start helm repo
 ``` bash
 helm serve &
