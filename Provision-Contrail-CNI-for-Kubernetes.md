@@ -18,7 +18,7 @@ ___
 
 ## Prerequisites
 
-1. Stop the ufw service and delete all the iptable rule
+1. Stop the ufw service and delete all the iptable rules
    ```bash
    sudo service ufw stop
    sudo iptables -F
