@@ -27,6 +27,7 @@ ___
 2. Kubernetes cluster should be up and running. You can choose any method to install kubernetes. If you are new to kubernetes then please follow the below steps and you will be able to bring up a k8s cluster
    ```bash
    sudo apt-get install \
+         docker.io \
          apt-transport-https \
          ca-certificates \
          curl -y 
