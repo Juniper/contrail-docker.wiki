@@ -70,7 +70,7 @@ Software version used in this installation guides are
         curl -sSL https://storage.googleapis.com/kubernetes-helm/helm-${HELM_VERSION}-linux-amd64.tar.gz | tar -zxv --strip-components=1 -C ${TMP_DIR}
         sudo mv ${TMP_DIR}/helm /usr/local/bin/helm
         rm -rf ${TMP_DIR}
-        ```
+    ```
 * Download contrail related charts and manifests
 	```bash
     git clone https://github.com/Juniper/contrail-docker.git -b R4.0
