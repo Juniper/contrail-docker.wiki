@@ -20,21 +20,29 @@ When Contrail resources are packaged as helm charts and deployed on a kubernetes
 
 ``` bash
 contrail/
-├── Chart.yaml
-├── templates
-│   ├── agent.yaml
-│   ├── analyticsdb.yaml
-│   ├── analytics.yaml
-│   ├── configmap.yaml
-│   ├── contrailctl
-│   │   ├── _agent.tpl
-│   │   ├── _global.tpl
-│   │   ├── _kubernetes.tpl
-│   │   └── _webui.tpl
-│   ├── controller.yaml
-│   ├── kubemanager.yaml
-│   └── NOTES.txt
-└── values.yaml
+|-- Chart.yaml
+|-- templates
+|   |-- agent-ds.yaml
+|   |-- analyticsdb-ds.yaml
+|   |-- analytics-ds.yaml
+|   |-- contrail-cm.yaml
+|   |-- contrailctl
+|   |   |-- _agent.tpl
+|   |   |-- _analyticsdb.tpl
+|   |   |-- _analytics.tpl
+|   |   |-- _check-input-conf.tpl
+|   |   |-- common
+|   |   |   |-- _cassandra.tpl
+|   |   |   |-- _global.tpl
+|   |   |   |-- _logport.tpl
+|   |   |   `-- _rabbitmq.tpl
+|   |   |-- _controller.tpl
+|   |   `-- _kubernetes.tpl
+|   |-- contrail-rbac.yaml
+|   |-- controller-ds.yaml
+|   |-- kubemanager-ds.yaml
+|   `-- NOTES.txt
+`-- values.yaml
 ```
 
 
@@ -48,25 +56,26 @@ Software version used in this installation guides are
 
 | Software      | Versions   |
 | ------------- | :--------: |
-| Helm          | v2.4.2     |
+| Helm          | v2.5.1     |
 | Kubernetes    | v1.7.0     |
 | Docker        | 1.11.2     |
 | Contrail      | 4.0.0.0-20 |
 
 ## Installation guide (Helm + Contrail)
 
-* Download Helm  
-	* Use this [link](https://storage.googleapis.com/kubernetes-helm/helm-v2.4.2-linux-amd64.tar.gz) to downlod the helm client
-	* Unpack it using the below command
+* Download and Installing Helm  
 	```bash
-    tar -zxvf helm-v2.4.2-linux-amd64.tar.gz
-           mv linux-amd64/helm /usr/local/bin/helm
-    ```
+        export HELM_VERSION=v2.5.1
+        export TMP_DIR=$(mktemp -d)
+        curl -sSL https://storage.googleapis.com/kubernetes-helm/helm-${HELM_VERSION}-linux-amd64.tar.gz | tar -zxv --strip-components=1 -C ${TMP_DIR}
+        sudo mv ${TMP_DIR}/helm /usr/local/bin/helm
+        rm -rf ${TMP_DIR}
+        ```
 * Download contrail related charts and manifests
 	```bash
-    git clone https://github.com/Juniper/contrail-docker.git
+    git clone https://github.com/Juniper/contrail-docker.git -b R4.0
     ```
-* Installing helm's tiller pods
+* Installing helm's tiller pods with the right tiller version
 	```bash
     cd contrail-docker/kubernetes/manifests
     kubectl create -f tiller.yaml
@@ -75,7 +84,7 @@ Software version used in this installation guides are
 	```bash
     helm init --client-only
     ```
-* Create the clusterRoleBinding
+* Create the clusterRoleBinding [If installing contrail 4.0.0.0]
 	```bash
     kubectl create clusterrolebinding contrail-manager --clusterrole=cluster-admin --serviceaccount=kube-system:default
     ```
