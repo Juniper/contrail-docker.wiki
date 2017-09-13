@@ -65,11 +65,11 @@ Software version used in this installation guides are
 
 * Download and Installing Helm  
 	```bash
-        export HELM_VERSION=v2.5.1
-        export TMP_DIR=$(mktemp -d)
-        curl -sSL https://storage.googleapis.com/kubernetes-helm/helm-${HELM_VERSION}-linux-amd64.tar.gz | tar -zxv --strip-components=1 -C ${TMP_DIR}
-        sudo mv ${TMP_DIR}/helm /usr/local/bin/helm
-        rm -rf ${TMP_DIR}
+    export HELM_VERSION=v2.5.1
+    export TMP_DIR=$(mktemp -d)
+    curl -sSL https://storage.googleapis.com/kubernetes-helm/helm-${HELM_VERSION}-linux-amd64.tar.gz | tar -zxv --strip-components=1 -C ${TMP_DIR}
+    sudo mv ${TMP_DIR}/helm /usr/local/bin/helm
+    rm -rf ${TMP_DIR}
     ```
 * Download contrail related charts and manifests
 	```bash
@@ -79,15 +79,15 @@ Software version used in this installation guides are
 	```bash
     cd contrail-docker/kubernetes/manifests
     kubectl create -f tiller.yaml
+    kubectl patch ds/tiller-ds --type json   -p='[{"op": "replace", "path": "/spec
+/updateStrategy/type", "value": "RollingUpdate"}]' -n kube-system && kubectl set image ds/tiller-ds tiller=gcr.io/kubernetes-helm/
+tiller:${HELM_VERSION} -n kube-system
     ```
 * Initialize the helm client using the below command
 	```bash
     helm init --client-only
     ```
-* Create the clusterRoleBinding [If installing contrail 4.0.0.0]
-	```bash
-    kubectl create clusterrolebinding contrail-manager --clusterrole=cluster-admin --serviceaccount=kube-system:default
-    ```
+
 * Edit the values.yaml file, please refer the [input to the values file section](#input-to-the-values-file) for more details on various variables defined
    ```bash
     cd ../helm
