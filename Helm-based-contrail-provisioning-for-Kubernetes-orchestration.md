@@ -59,6 +59,11 @@ Software version used in this installation guides are
 | Contrail      | 4.0.1.0    |
 ___
 
+## VM/Host requirement
+
+1. RAM: 32 GB
+2. vCPU: 8
+3. Disk space: 150 GB
 ## Pre-requisites
 
 1. Stop the firewall service and delete all the iptable rules
@@ -160,13 +165,6 @@ ___
     "/spec/template/spec/containers/2/livenessProbe", "value": {"exec": {"command": ["wget", "-O", "-",
     "http://127.0.0.1:10054/metrics"]}}}]' -n kube-system
     ```
-___
-
-## VM/Host requirement
-
-1. RAM: 32 GB
-2. vCPU: 8
-3. Disk space: 150 GB
 ___
 ## Installation guide (Helm + Contrail)
 
