@@ -58,12 +58,12 @@ ___
   git clone https://github.com/Juniper/contrail-docker.git -b R4.0
   ```
 4. Patch LivenessProbe and ReadinessProbe of kube-dns deployment using below commands
-    ```console
+    ```bash
     kubectl patch deploy/kube-dns --type json  -p='[{"op": "replace", "path": 
     "/spec/template/spec/containers/0/readiness", "value": {"exec": {"command": ["wget", "-O", "-",
     "http://127.0.0.1:8081/readiness"]}}}]' -n kube-system
     ```
-    ```console
+    ```bash
     kubectl patch deploy/kube-dns --type json  -p='[{"op": "replace", "path": 
     "/spec/template/spec/containers/0/livenessProbe", "value": {"exec": {"command":
     ["wget", "-O", "-", "http://127.0.0.1:10054/healthcheck/kubedns"]}}}]' -n kube-system && kubectl patch
@@ -86,7 +86,7 @@ ___
   ``` bash
   vim contrail-host-ubuntu.yaml
   ```
-3. Edit the below variables in configmap and change it according to your setup. Mandatory variables which has to be changed are: `config_nodes` `controller_nodes` `analytics_nodes` `analyticsdb_nodes` `api_server`
+3. Edit the below variables in configmap and change it according to your setup. Mandatory variables which has to be changed are: `config_nodes` `controller_nodes` `analytics_nodes` `analyticsdb_nodes` `api_server`. Please refer to [input variable wiki](https://github.com/Juniper/contrail-docker/wiki/Definable-input-variables-while-provisioning-contrail-for-k8s) for more details
   ``` yaml
   data:
   global-config: |-
