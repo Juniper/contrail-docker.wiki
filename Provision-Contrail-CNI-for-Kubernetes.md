@@ -149,3 +149,8 @@ So this could be a case where you are having an all in one setup and you have fo
 Label the node as opencontrail.org/controller=true using the below command
 kubectl label node <node-name> opencontrail.org/controller=true
 ```
+
+4. How to delete the contrail stack?
+```console
+kubectl delete -f contrail-host-ubuntu.yaml
+```
