@@ -68,12 +68,12 @@ ___
 ## Installation guide (Helm + Contrail)
 
 * Patch LivenessProbe and ReadinessProbe of kube-dns deployment using below commands
-    ```console
+    ```bash
     kubectl patch deploy/kube-dns --type json  -p='[{"op": "replace", "path": 
     "/spec/template/spec/containers/0/readiness", "value": {"exec": {"command": ["wget", "-O", "-",
     "http://127.0.0.1:8081/readiness"]}}}]' -n kube-system
     ```
-    ```console
+    ```bash
     kubectl patch deploy/kube-dns --type json  -p='[{"op": "replace", "path": 
     "/spec/template/spec/containers/0/livenessProbe", "value": {"exec": {"command":
     ["wget", "-O", "-", "http://127.0.0.1:10054/healthcheck/kubedns"]}}}]' -n kube-system && kubectl patch
