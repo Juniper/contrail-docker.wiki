@@ -4,7 +4,7 @@
 | ------------- | :--------: |
 | Kubernetes    | > v1.6.0   |
 | Docker        | 1.11.0 - 1.13.0   |
-| Operating System | Ubuntu 16.04 |
+| Operating System | Ubuntu 16.04.2, Centos7 |
 
 ___
 
@@ -18,15 +18,30 @@ ___
 
 ## Prerequisites
 
-1. Stop the ufw service and delete all the iptable rules
+1. Stop the firewall service and delete all the iptable rules
+   * Comamnds for ubuntu 16.04 host OS
    ```bash
    sudo service ufw stop
    sudo iptables -F
    ```
-
-2. Kubernetes cluster should be up and running. You can choose any method to install kubernetes. If you are new to kubernetes then please follow the below steps and you will be able to bring up a k8s cluster
+   * Commands for centos7 host OS
    ```bash
-   #Below instructions are for ubuntu16.04 OS
+   sudo service firewalld stop
+   sudo iptables -F
+   ```
+
+2. Make sure that you have deleted previous configdb and analyticsdb data from previous installation
+   ```bash
+   sudo rm -f /var/lib/contrail*
+   sudo rm -rf /var/lib/configdb*
+   sudo rm -rf /var/lib/analyticsdb*
+   ```
+
+3. Kubernetes cluster should be up and running. You can choose any method to install kubernetes. 
+   
+   You could also use the below commands to bring up a kubernetes cluster
+   * Comamnds for ubuntu 16.04 host OS
+   ```bash
    sudo apt-get install \
          apt-transport-https \
          ca-certificates \
@@ -51,13 +66,42 @@ ___
    # If you have multi-node cluster then please copy paste the kubeadm join line 
    # on all the slave nodes from the stdout of sudo kubeadm init command. 
    # It looks like below
-   kubeadm join --token fd554a.97d239c2234d0de352 10.87.65.241:6443
+   sudo kubeadm join --token fd554a.97d239c2234d0de352 10.87.65.241:6443
+   ```
+   * Commands for centos7 host OS
+   ```bash
+   sudo bash -c 'cat <<EOF > /etc/yum.repos.d/kubernetes.repo
+   [kubernetes]
+   name=Kubernetes
+   baseurl=https://packages.cloud.google.com/yum/repos/kubernetes-el7-x86_64
+   enabled=1
+   gpgcheck=1
+   repo_gpgcheck=1
+   gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg
+        https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
+   EOF'
+
+   sudo setenforce 0 || true
+
+   yum install -y kubelet kubeadm kubectl docker
+   systemctl enable docker && systemctl start docker
+   systemctl enable kubelet && systemctl start kubelet
+
+   echo 1 > /proc/sys/net/bridge/bridge-nf-call-iptables
+
+   sudo kubeadm init --kubernetes-version v1.7.4
+   
+   mkdir -p $HOME/.kube
+   sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+   sudo chown $(id -u):$(id -g) $HOME/.kube/config
+
+   # If you have multi-node cluster then please copy paste the kubeadm join line 
+   # on all the slave nodes from the stdout of sudo kubeadm init command. 
+   # It looks like below
+   sudo kubeadm join --token fd554a.97d239c2234d0de352 10.87.65.241:6443
    ```
 
-3. Git Clone the contrail-docker repository
-  ``` bash
-  git clone https://github.com/Juniper/contrail-docker.git -b R4.0
-  ```
+  
 4. Patch LivenessProbe and ReadinessProbe of kube-dns deployment using below commands
     ```bash
     kubectl patch deploy/kube-dns --type json  -p='[{"op": "replace", "path": 
@@ -78,14 +122,24 @@ ___
 
 ## Steps to provision contrail
 
-1. Go to directory contrail-docker/kubernetes/manifests/
+1. Git Clone the contrail-docker repository
+  ``` bash
+  git clone https://github.com/Juniper/contrail-docker.git -b R4.0
+  ```
+
+2. Go to directory contrail-docker/kubernetes/manifests/
   ``` bash
   cd contrail-docker/kubernetes/manifests/
   ```
 
-2. Edit contrail-host-ubuntu.yaml file using your favorite editor, in this case we are using vim
+3. Edit single yaml file using your favorite editor, in this case we are using vim
+  * For ubuntu 16.04 host OS
   ``` bash
   vim contrail-host-ubuntu.yaml
+  ```
+  * For centos 7 host OS
+  ``` bash
+  vim contrail-host-centos.yaml
   ```
 3. Edit the below variables in configmap and change it according to your setup. Mandatory variables which has to be changed are: `config_nodes` `controller_nodes` `analytics_nodes` `analyticsdb_nodes` `api_server`. Please refer to [input variable wiki](https://github.com/Juniper/contrail-docker/wiki/Definable-input-variables-while-provisioning-contrail-for-k8s) for more details
   ``` yaml
