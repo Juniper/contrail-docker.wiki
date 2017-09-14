@@ -67,7 +67,7 @@ Software version used in this installation guides are
 ___
 ## Installation guide (Helm + Contrail)
 
-* Patch LivenessProbe and ReadinessProbe of kube-dns deployment using below command.
+* Patch LivenessProbe and ReadinessProbe of kube-dns deployment using below commands
     ```console
     kubectl patch deploy/kube-dns --type json  -p='[{"op": "replace", "path": 
     "/spec/template/spec/containers/0/readiness", "value": {"exec": {"command": ["wget", "-O", "-",
