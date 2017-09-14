@@ -53,6 +53,15 @@ The below installation guide assumes that you have already brought up a kubernet
 
 ___
 
+## VM/Host requirement
+
+1. RAM: 32 GB
+2. vCPU: 8
+3. Disk space: 150 GB
+
+___
+
+
 ## Software versions
 
 Software version used in this installation guides are
@@ -123,15 +132,34 @@ ___
 
 1. How to check if contrail pods are running?
 ``` console
-Use below command to list the contrail pods
+#Use below command to list the contrail pods
 kubectl get pods -n kube-system -o wide | grep contrail
 ```
 
 2. What if you want to bring up contrail control plane pods on node other than kubernetes master?
 ``` console
-Label the node as opencontrail.org/controller=true using the below command
+#Label the node as opencontrail.org/controller=true using the below command
 kubectl label node <node-name> opencontrail.org/controller=true
 
 ```
 
+3. How to change the image name of contrail containers?
+```console
+#This has to be done before you do helm install
+#Edit contrail/values.yaml file and change the respective image name under images
+images:
+  controller: "docker.io/opencontrail/contrail-controller-ubuntu16.04:4.0.1.0"
+  analyticsdb: "docker.io/opencontrail/contrail-analyticsdb-ubuntu16.04:4.0.1.0"
+  analytics: "docker.io/opencontrail/contrail-analytics-ubuntu16.04:4.0.1.0"
+  kubemanager: "docker.io/opencontrail/contrail-kube-manager-ubuntu16.04:4.0.1.0"
+  vrouterAgent: "docker.io/opencontrail/contrail-agent-ubuntu16.04:4.0.1.0"
+  kubernetesAgent: "docker.io/opencontrail/contrail-kubernetes-agent-ubuntu16.04:4.0.1.0"
+  # vrouterCompiler: "contrail-vrouter-compiler-centos7:4.0.1.0-25"
+  imagePullPolicy: "IfNotPresent"
+```
+
+4. How to delete the contrail stack?
+```console
+helm delete --purge contrail
+```
 ___
