@@ -1,6 +1,6 @@
-#### Input variables which could be defined while provisioning contrail for k8s
+### Input variables which could be defined while provisioning contrail for k8s
 
-## Input to the values file
+
 
 | Input Varaible - Helm charts| Input Varaible - Single yaml file | default | Sample Values  | Description |
 | -------------- | :----------------: | :-----: | :------------: | :-------------------------: |
