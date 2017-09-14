@@ -30,7 +30,7 @@ ___
    sudo iptables -F
    ```
 
-2. Make sure that you have deleted previous configdb and analyticsdb data from previous installation
+2. Make sure that you have deleted configdb and analyticsdb data from previous installation
    ```bash
    sudo rm -f /var/lib/contrail*
    sudo rm -rf /var/lib/configdb*
