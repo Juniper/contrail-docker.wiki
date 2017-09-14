@@ -49,8 +49,106 @@ ___
 
 ## Pre-requisites
 
-The below installation guide assumes that you have already brought up a kubernetes cluster by following the standard instructions given by kubernetes project
 
+1. Stop the firewall service and delete all the iptable rules
+   * Comamnds for ubuntu 16.04 host OS
+   ```bash
+   sudo service ufw stop
+   sudo iptables -F
+   ```
+   * Commands for centos7 host OS
+   ```bash
+   sudo service firewalld stop
+   sudo iptables -F
+   ```
+
+2. Make sure that you have deleted previous configdb and analyticsdb data from previous installation
+   ```bash
+   sudo rm -f /var/lib/contrail*
+   sudo rm -rf /var/lib/configdb*
+   sudo rm -rf /var/lib/analyticsdb*
+   ```
+
+3. The below installation guide assumes that you have already brought up a kubernetes cluster by following the standard instructions given by kubernetes project. 
+
+   You could also use the below commands to bring up a kubernetes cluster
+   * Comamnds for ubuntu 16.04 host OS
+   ```bash
+   sudo apt-get install \
+         apt-transport-https \
+         ca-certificates \
+         curl -y 
+
+   curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -
+   sudo bash -c 'cat <<EOF >/etc/apt/sources.list.d/kubernetes.list
+   deb http://apt.kubernetes.io/ kubernetes-xenial main
+   EOF'
+   sudo apt-get update -y
+   sudo apt-get install -y kubectl
+   sudo apt-get install -y kubelet
+   sudo apt-get install -y kubeadm
+   sudo apt-get install -y docker-engine
+
+   sudo kubeadm init --kubernetes-version v1.7.4
+   
+   mkdir -p $HOME/.kube
+   sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+   sudo chown $(id -u):$(id -g) $HOME/.kube/config
+
+   # If you have multi-node cluster then please copy paste the kubeadm join line 
+   # on all the slave nodes from the stdout of sudo kubeadm init command. 
+   # It looks like below
+   sudo kubeadm join --token fd554a.97d239c2234d0de352 10.87.65.241:6443
+   ```
+   * Commands for centos7 host OS
+   ```bash
+   sudo bash -c 'cat <<EOF > /etc/yum.repos.d/kubernetes.repo
+   [kubernetes]
+   name=Kubernetes
+   baseurl=https://packages.cloud.google.com/yum/repos/kubernetes-el7-x86_64
+   enabled=1
+   gpgcheck=1
+   repo_gpgcheck=1
+   gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg
+        https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
+   EOF'
+
+   sudo setenforce 0 || true
+
+   yum install -y kubelet kubeadm kubectl docker
+   systemctl enable docker && systemctl start docker
+   systemctl enable kubelet && systemctl start kubelet
+
+   echo 1 > /proc/sys/net/bridge/bridge-nf-call-iptables
+
+   sudo kubeadm init --kubernetes-version v1.7.4
+   
+   mkdir -p $HOME/.kube
+   sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+   sudo chown $(id -u):$(id -g) $HOME/.kube/config
+
+   # If you have multi-node cluster then please copy paste the kubeadm join line 
+   # on all the slave nodes from the stdout of sudo kubeadm init command. 
+   # It looks like below
+   sudo kubeadm join --token fd554a.97d239c2234d0de352 10.87.65.241:6443
+   ```
+
+4. Patch LivenessProbe and ReadinessProbe of kube-dns deployment using below commands
+    ```bash
+    kubectl patch deploy/kube-dns --type json  -p='[{"op": "replace", "path": 
+    "/spec/template/spec/containers/0/readiness", "value": {"exec": {"command": ["wget", "-O", "-",
+    "http://127.0.0.1:8081/readiness"]}}}]' -n kube-system
+    ```
+    ```bash
+    kubectl patch deploy/kube-dns --type json  -p='[{"op": "replace", "path": 
+    "/spec/template/spec/containers/0/livenessProbe", "value": {"exec": {"command":
+    ["wget", "-O", "-", "http://127.0.0.1:10054/healthcheck/kubedns"]}}}]' -n kube-system && kubectl patch
+    deploy/kube-dns --type json  -p='[{"op": "replace", "path": "/spec/template/spec/containers/1/livenessProbe",
+    "value": {"exec": {"command": ["wget", "-O", "-", "http://127.0.0.1:10054/healthcheck/dnsmasq"]}}}]' -n kube-
+    system && kubectl patch deploy/kube-dns --type json  -p='[{"op": "replace", "path":
+    "/spec/template/spec/containers/2/livenessProbe", "value": {"exec": {"command": ["wget", "-O", "-",
+    "http://127.0.0.1:10054/metrics"]}}}]' -n kube-system
+    ```
 ___
 
 ## VM/Host requirement
@@ -76,22 +174,6 @@ Software version used in this installation guides are
 ___
 ## Installation guide (Helm + Contrail)
 
-* Patch LivenessProbe and ReadinessProbe of kube-dns deployment using below commands
-    ```bash
-    kubectl patch deploy/kube-dns --type json  -p='[{"op": "replace", "path": 
-    "/spec/template/spec/containers/0/readiness", "value": {"exec": {"command": ["wget", "-O", "-",
-    "http://127.0.0.1:8081/readiness"]}}}]' -n kube-system
-    ```
-    ```bash
-    kubectl patch deploy/kube-dns --type json  -p='[{"op": "replace", "path": 
-    "/spec/template/spec/containers/0/livenessProbe", "value": {"exec": {"command":
-    ["wget", "-O", "-", "http://127.0.0.1:10054/healthcheck/kubedns"]}}}]' -n kube-system && kubectl patch
-    deploy/kube-dns --type json  -p='[{"op": "replace", "path": "/spec/template/spec/containers/1/livenessProbe",
-    "value": {"exec": {"command": ["wget", "-O", "-", "http://127.0.0.1:10054/healthcheck/dnsmasq"]}}}]' -n kube-
-    system && kubectl patch deploy/kube-dns --type json  -p='[{"op": "replace", "path":
-    "/spec/template/spec/containers/2/livenessProbe", "value": {"exec": {"command": ["wget", "-O", "-",
-    "http://127.0.0.1:10054/metrics"]}}}]' -n kube-system
-    ```
 * Download and Installing Helm  
 	```bash
     export HELM_VERSION=v2.5.1
