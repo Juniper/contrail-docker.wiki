@@ -47,8 +47,19 @@ contrail/
 ```
 ___
 
-## Pre-requisites
+## Software versions
 
+Software version used in this installation guides are
+
+| Software      | Versions   |
+| ------------- | :--------: |
+| Helm          | v2.5.1     |
+| Kubernetes    | v1.7.4     |
+| Docker        | 1.11.2     |
+| Contrail      | 4.0.1.0    |
+___
+
+## Pre-requisites
 
 1. Stop the firewall service and delete all the iptable rules
    * Comamnds for ubuntu 16.04 host OS
@@ -156,21 +167,6 @@ ___
 1. RAM: 32 GB
 2. vCPU: 8
 3. Disk space: 150 GB
-
-___
-
-
-## Software versions
-
-Software version used in this installation guides are
-
-| Software      | Versions   |
-| ------------- | :--------: |
-| Helm          | v2.5.1     |
-| Kubernetes    | v1.7.0     |
-| Docker        | 1.11.2     |
-| Contrail      | 4.0.0.0-20 |
-
 ___
 ## Installation guide (Helm + Contrail)
 
