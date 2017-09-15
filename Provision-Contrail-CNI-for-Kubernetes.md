@@ -104,19 +104,10 @@ ___
   
 4. Patch LivenessProbe and ReadinessProbe of kube-dns deployment using below commands
     ```bash
-    kubectl patch deploy/kube-dns --type json  -p='[{"op": "replace", "path": 
-    "/spec/template/spec/containers/0/readiness", "value": {"exec": {"command": ["wget", "-O", "-",
-    "http://127.0.0.1:8081/readiness"]}}}]' -n kube-system
+    kubectl patch deploy/kube-dns --type json  -p='[{"op": "replace", "path": "/spec/template/spec/containers/0/readinessProbe", "value": {"exec": {"command": ["wget", "-O", "-", "http://127.0.0.1:8081/readiness"]}}}]' -n kube-system
     ```
     ```bash
-    kubectl patch deploy/kube-dns --type json  -p='[{"op": "replace", "path": 
-    "/spec/template/spec/containers/0/livenessProbe", "value": {"exec": {"command":
-    ["wget", "-O", "-", "http://127.0.0.1:10054/healthcheck/kubedns"]}}}]' -n kube-system && kubectl patch
-    deploy/kube-dns --type json  -p='[{"op": "replace", "path": "/spec/template/spec/containers/1/livenessProbe",
-    "value": {"exec": {"command": ["wget", "-O", "-", "http://127.0.0.1:10054/healthcheck/dnsmasq"]}}}]' -n kube-
-    system && kubectl patch deploy/kube-dns --type json  -p='[{"op": "replace", "path":
-    "/spec/template/spec/containers/2/livenessProbe", "value": {"exec": {"command": ["wget", "-O", "-",
-    "http://127.0.0.1:10054/metrics"]}}}]' -n kube-system
+    kubectl patch deploy/kube-dns --type json  -p='[{"op": "replace", "path": "/spec/template/spec/containers/0/livenessProbe", "value": {"exec": {"command": ["wget", "-O", "-", "http://127.0.0.1:10054/healthcheck/kubedns"]}}}]' -n kube-system && kubectl patch deploy/kube-dns --type json  -p='[{"op": "replace", "path": "/spec/template/spec/containers/1/livenessProbe", "value": {"exec": {"command": ["wget", "-O", "-", "http://127.0.0.1:10054/healthcheck/dnsmasq"]}}}]' -n kube-system && kubectl patch deploy/kube-dns --type json  -p='[{"op": "replace", "path": "/spec/template/spec/containers/2/livenessProbe", "value": {"exec": {"command": ["wget", "-O", "-", "http://127.0.0.1:10054/metrics"]}}}]' -n kube-system
     ```
 ___
 
