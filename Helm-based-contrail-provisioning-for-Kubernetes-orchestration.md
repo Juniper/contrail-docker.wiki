@@ -80,7 +80,7 @@ ___
 
 2. Make sure that you have deleted previous configdb and analyticsdb data from previous installation
    ```bash
-   sudo rm -f /var/lib/contrail*
+   sudo rm -rf /var/lib/contrail*
    sudo rm -rf /var/lib/configdb*
    sudo rm -rf /var/lib/analyticsdb*
    ```
