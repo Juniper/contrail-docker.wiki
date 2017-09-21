@@ -129,7 +129,7 @@ ___
     sudo mv ${TMP_DIR}/helm /usr/local/bin/helm
     rm -rf ${TMP_DIR}
     ```
-* Download contrail related charts and manifests
+* Download contrail related charts and manifests. Ensure the correct version of contrail-docker tag is checked out
 	```bash
     git clone https://github.com/Juniper/contrail-docker.git -b R4.0
     ```
