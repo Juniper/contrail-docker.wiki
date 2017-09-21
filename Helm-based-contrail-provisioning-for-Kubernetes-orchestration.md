@@ -8,35 +8,6 @@ Helm is a tool that helps package, install and manage kubernetes applications. G
 * Releases - Collection of kubernetes resources deployed to the cluster
 
 ___
-### Contrail helm chart structure
-
-``` bash
-contrail/
-|-- Chart.yaml
-|-- templates
-|   |-- agent-ds.yaml
-|   |-- analyticsdb-ds.yaml
-|   |-- analytics-ds.yaml
-|   |-- contrail-cm.yaml
-|   |-- contrailctl
-|   |   |-- _agent.tpl
-|   |   |-- _analyticsdb.tpl
-|   |   |-- _analytics.tpl
-|   |   |-- _check-input-conf.tpl
-|   |   |-- common
-|   |   |   |-- _cassandra.tpl
-|   |   |   |-- _global.tpl
-|   |   |   |-- _logport.tpl
-|   |   |   `-- _rabbitmq.tpl
-|   |   |-- _controller.tpl
-|   |   `-- _kubernetes.tpl
-|   |-- contrail-rbac.yaml
-|   |-- controller-ds.yaml
-|   |-- kubemanager-ds.yaml
-|   `-- NOTES.txt
-`-- values.yaml
-```
-___
 
 ## Software versions
 
