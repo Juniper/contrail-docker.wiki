@@ -5,16 +5,7 @@ Helm is a tool that helps package, install and manage kubernetes applications. G
 ### Terminologies in Helm
 * Helm - manages charts
 * Charts - pre-built packages with kubernetes resources
-* Releases - Collection of kubernetes deployed to the cluster
-___
-
-## Advantages of deploying Contrail using helm
-
-When Contrail resources are packaged as helm charts and deployed on a kubernetes cluster. It could potentially leverage helm's advantages like
-
-1. Versioning deployments
-2. packaging the charts
-3. Deploy delete, upgrade and possibly rollback of kubernetes application
+* Releases - Collection of kubernetes resources deployed to the cluster
 
 ___
 ### Contrail helm chart structure
