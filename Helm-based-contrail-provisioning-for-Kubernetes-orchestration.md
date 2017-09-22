@@ -112,7 +112,7 @@ kubectl label node <node-name> opencontrail.org/controller=true
 3. What if you have a locally loaded contrail container?
    Look for the image contrail name and tag using the below command
 ```console
-   sudo docker images | grep contrail-controller
+sudo docker images | grep contrail-controller
 contrail-controller-ubuntu16.04                          4.0.1.0-31          1cbed50707a7        3 days ago          1.614 GB
 ```
    Edit contrail/values.yaml file and change the respective image name under images with format `image-name:tag`. In the above output case it will be `contrail-controller-ubuntu16.04:4.0.1.0-31`. This has to be done before you do helm install
@@ -123,7 +123,7 @@ images:
 
 4. Quickstart steps for bringing up kubernetes cluster with latest version
    * Comamnds for ubuntu 16.04 host OS
-   ```bash
+   ```console
    sudo apt-get install \
          apt-transport-https \
          ca-certificates \
@@ -151,7 +151,7 @@ images:
    sudo kubeadm join --token fd554a.97d239c2234d0de352 10.87.65.241:6443
    ```
    * Commands for centos7 host OS
-   ```bash
+   ```console
    sudo bash -c 'cat <<EOF > /etc/yum.repos.d/kubernetes.repo
    [kubernetes]
    name=Kubernetes
