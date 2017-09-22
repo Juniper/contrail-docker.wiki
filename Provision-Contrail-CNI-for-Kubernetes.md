@@ -135,7 +135,7 @@ kubectl label node <node-name> opencontrail.org/controller=true
 
 4. Quickstart steps for bringing up kubernetes cluster with latest version
    * Comamnds for ubuntu 16.04 host OS
-   ```bash
+   ```console
    sudo apt-get install \
          apt-transport-https \
          ca-certificates \
@@ -163,7 +163,7 @@ kubectl label node <node-name> opencontrail.org/controller=true
    sudo kubeadm join --token fd554a.97d239c2234d0de352 10.87.65.241:6443
    ```
    * Commands for centos7 host OS
-   ```bash
+   ```console
    sudo bash -c 'cat <<EOF > /etc/yum.repos.d/kubernetes.repo
    [kubernetes]
    name=Kubernetes
