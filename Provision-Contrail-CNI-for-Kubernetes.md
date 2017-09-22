@@ -30,77 +30,8 @@ ___
    sudo iptables -F
    ```
 
-2. Make sure that you have deleted configdb and analyticsdb data from previous installation
-   ```bash
-   sudo rm -f /var/lib/contrail*
-   sudo rm -rf /var/lib/configdb*
-   sudo rm -rf /var/lib/analyticsdb*
-   ```
-
-3. Kubernetes cluster should be up and running. You can choose any method to install kubernetes. 
-   
-   You could also use the below commands to bring up a kubernetes cluster
-   * Comamnds for ubuntu 16.04 host OS
-   ```bash
-   sudo apt-get install \
-         apt-transport-https \
-         ca-certificates \
-         curl -y 
-
-   curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -
-   sudo bash -c 'cat <<EOF >/etc/apt/sources.list.d/kubernetes.list
-   deb http://apt.kubernetes.io/ kubernetes-xenial main
-   EOF'
-   sudo apt-get update -y
-   sudo apt-get install -y kubectl
-   sudo apt-get install -y kubelet
-   sudo apt-get install -y kubeadm
-   sudo apt-get install -y docker-engine
-
-   sudo kubeadm init --kubernetes-version v1.7.4
-   
-   mkdir -p $HOME/.kube
-   sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
-   sudo chown $(id -u):$(id -g) $HOME/.kube/config
-
-   # If you have multi-node cluster then please copy paste the kubeadm join line 
-   # on all the slave nodes from the stdout of sudo kubeadm init command. 
-   # It looks like below
-   sudo kubeadm join --token fd554a.97d239c2234d0de352 10.87.65.241:6443
-   ```
-   * Commands for centos7 host OS
-   ```bash
-   sudo bash -c 'cat <<EOF > /etc/yum.repos.d/kubernetes.repo
-   [kubernetes]
-   name=Kubernetes
-   baseurl=https://packages.cloud.google.com/yum/repos/kubernetes-el7-x86_64
-   enabled=1
-   gpgcheck=1
-   repo_gpgcheck=1
-   gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg
-        https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
-   EOF'
-
-   sudo setenforce 0 || true
-
-   yum install -y kubelet kubeadm kubectl docker
-   systemctl enable docker && systemctl start docker
-   systemctl enable kubelet && systemctl start kubelet
-
-   echo 1 > /proc/sys/net/bridge/bridge-nf-call-iptables
-
-   sudo kubeadm init --kubernetes-version v1.7.4
-   
-   mkdir -p $HOME/.kube
-   sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
-   sudo chown $(id -u):$(id -g) $HOME/.kube/config
-
-   # If you have multi-node cluster then please copy paste the kubeadm join line 
-   # on all the slave nodes from the stdout of sudo kubeadm init command. 
-   # It looks like below
-   sudo kubeadm join --token fd554a.97d239c2234d0de352 10.87.65.241:6443
-   ```
-
+3. Kubernetes cluster should be up and running. You can choose any method to install kubernetes.
+   For quick installation steps, refer to [Quickstart steps in FAQ](#FAQ's)
   
 4. Patch LivenessProbe and ReadinessProbe of kube-dns deployment using below commands
     ```bash
@@ -112,6 +43,12 @@ ___
 ___
 
 ## Steps to provision contrail
+
+1. [*Not for new installation*] If you are re-provisioning contrail on the same setup, make sure that you have deleted previous configdb and analyticsdb data from previous installation
+   ```bash
+   sudo rm -rf /var/lib/contrail*
+   sudo rm -rf /var/lib/configdb*
+   sudo rm -rf /var/lib/analyticsdb*
 
 1. Git Clone the contrail-docker repository
   ``` bash
@@ -195,6 +132,69 @@ So this could be a case where you are having an all in one setup and you have fo
 Label the node as opencontrail.org/controller=true using the below command
 kubectl label node <node-name> opencontrail.org/controller=true
 ```
+
+4. Quickstart steps for bringing up kubernetes cluster with latest version
+   * Comamnds for ubuntu 16.04 host OS
+   ```bash
+   sudo apt-get install \
+         apt-transport-https \
+         ca-certificates \
+         curl -y 
+
+   curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -
+   sudo bash -c 'cat <<EOF >/etc/apt/sources.list.d/kubernetes.list
+   deb http://apt.kubernetes.io/ kubernetes-xenial main
+   EOF'
+   sudo apt-get update -y
+   sudo apt-get install -y kubectl
+   sudo apt-get install -y kubelet
+   sudo apt-get install -y kubeadm
+   sudo apt-get install -y docker-engine
+
+   sudo kubeadm init 
+   
+   mkdir -p $HOME/.kube
+   sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+   sudo chown $(id -u):$(id -g) $HOME/.kube/config
+
+   # If you have multi-node cluster then please copy paste the kubeadm join line 
+   # on all the slave nodes from the stdout of sudo kubeadm init command. 
+   # It looks like below
+   sudo kubeadm join --token fd554a.97d239c2234d0de352 10.87.65.241:6443
+   ```
+   * Commands for centos7 host OS
+   ```bash
+   sudo bash -c 'cat <<EOF > /etc/yum.repos.d/kubernetes.repo
+   [kubernetes]
+   name=Kubernetes
+   baseurl=https://packages.cloud.google.com/yum/repos/kubernetes-el7-x86_64
+   enabled=1
+   gpgcheck=1
+   repo_gpgcheck=1
+   gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg
+        https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
+   EOF'
+
+   sudo setenforce 0 || true
+
+   yum install -y kubelet kubeadm kubectl docker
+   systemctl enable docker && systemctl start docker
+   systemctl enable kubelet && systemctl start kubelet
+
+   echo 1 > /proc/sys/net/bridge/bridge-nf-call-iptables
+
+   sudo kubeadm init --kubernetes-version v1.7.4
+   
+   mkdir -p $HOME/.kube
+   sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+   sudo chown $(id -u):$(id -g) $HOME/.kube/config
+
+   # If you have multi-node cluster then please copy paste the kubeadm join line 
+   # on all the slave nodes from the stdout of sudo kubeadm init command. 
+   # It looks like below
+   sudo kubeadm join --token fd554a.97d239c2234d0de352 10.87.65.241:6443
+   ```
+
 
 4. How to delete the contrail stack?
 ```console
