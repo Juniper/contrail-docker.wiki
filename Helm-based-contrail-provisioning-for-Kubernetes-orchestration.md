@@ -92,6 +92,23 @@ ___
     ```bash
     helm install --name <deployment name> <path to chart>
     ```
+
+* Verifying contrail status on all contrail containers
+Look for contrail pod name using the below command
+
+```bash
+kubectl get pods -n kube-system
+contrail-analytics-9m545         1/1       Running   1          23h
+contrail-analyticsdb-cpdjn       1/1       Running   1          23h
+contrail-controller-gd5vl        1/1       Running   1          23h
+contrail-kube-manager-82fcq      1/1       Running   1          23h
+contrail-vrouter-agent-vwmbk     1/1       Running   1          23h
+```
+
+Check the contrail-status for all the above pods, using below command
+```bash
+kubectl exec -it <contrail-pod-name> -n kube-system -- contrail-status
+```
 ___
 
 ## FAQ's
