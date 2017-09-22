@@ -15,9 +15,9 @@ Software version used in this installation guides are
 
 | Software      | Versions   |
 | ------------- | :--------: |
-| Helm          | v2.5.1     |
-| Kubernetes    | v1.7.4     |
-| Docker        | 1.11.2     |
+| Helm          | > v2.4.0     |
+| Kubernetes    | > v1.6.0    |
+| Docker        | 1.11.0  - 1.13.0    |
 | Contrail      | 4.0.1.0    |
 ___
 
@@ -40,12 +40,6 @@ ___
    sudo iptables -F
    ```
 
-2. Make sure that you have deleted previous configdb and analyticsdb data from previous installation
-   ```bash
-   sudo rm -rf /var/lib/contrail*
-   sudo rm -rf /var/lib/configdb*
-   sudo rm -rf /var/lib/analyticsdb*
-   ```
 
 3. The below installation guide assumes that you have already brought up a kubernetes cluster by following the standard instructions given by kubernetes project. 
 
@@ -120,6 +114,12 @@ ___
     ```
 ___
 ## Installation guide (Helm + Contrail)
+* [Not for fresh installation] If you are re-provisioning contrail on the same setup, make sure that you have deleted previous configdb and analyticsdb data from previous installation
+   ```bash
+   sudo rm -rf /var/lib/contrail*
+   sudo rm -rf /var/lib/configdb*
+   sudo rm -rf /var/lib/analyticsdb*
+   ```
 
 * Download and Installing Helm  
 	```bash
