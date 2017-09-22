@@ -127,7 +127,7 @@ Look for contrail pod name using the below command
 
   Check the contrail-status for all the above pods, using below command
   ```bash
-  kubectl exec -it <contrail-pod-name> -n kube-system -- contrail-statu    
+  kubectl exec -it <contrail-pod-name> -n kube-system -- contrail-status   
   ```
 ___
 
