@@ -31,7 +31,7 @@ ___
    ```
 
 3. Kubernetes cluster should be up and running. You can choose any method to install kubernetes.
-   For quick installation steps, refer to [Quickstart steps in FAQ](#FAQ's)
+   For quick installation steps, refer to [Quickstart steps in FAQ](#faqs)
   
 4. Patch LivenessProbe and ReadinessProbe of kube-dns deployment using below commands
     ```bash
@@ -196,7 +196,7 @@ kubectl label node <node-name> opencontrail.org/controller=true
    ```
 
 
-4. How to delete the contrail stack?
+5. How to delete the contrail stack?
 ```console
 kubectl delete -f contrail-host-ubuntu.yaml
 ```
