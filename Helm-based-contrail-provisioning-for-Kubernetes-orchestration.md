@@ -105,7 +105,7 @@ Look for contrail pod name using the below command
     contrail-vrouter-agent-vwmbk     1/1       Running   1          23h
     ```
 
-Check the contrail-status for all the above pods, using below command
+    Check the contrail-status for all the above pods, using below command
     ```bash
     kubectl exec -it <contrail-pod-name> -n kube-system -- contrail-status
     ```
