@@ -109,19 +109,16 @@ kubectl label node <node-name> opencontrail.org/controller=true
 
 ```
 
-3. How to change the image name of contrail containers?
+3. What if you have a locally loaded contrail container?
+   Look for the image contrail name and tag using the below command
 ```console
-#This has to be done before you do helm install
-#Edit contrail/values.yaml file and change the respective image name under images
+   sudo docker images | grep contrail-controller
+contrail-controller-ubuntu16.04                          4.0.1.0-31          1cbed50707a7        3 days ago          1.614 GB
+```
+   Edit contrail/values.yaml file and change the respective image name under images with format `image-name:tag`. In the above output case it will be `contrail-controller-ubuntu16.04:4.0.1.0-31`. This has to be done before you do helm install
+```console
 images:
-  controller: "docker.io/opencontrail/contrail-controller-ubuntu16.04:4.0.1.0"
-  analyticsdb: "docker.io/opencontrail/contrail-analyticsdb-ubuntu16.04:4.0.1.0"
-  analytics: "docker.io/opencontrail/contrail-analytics-ubuntu16.04:4.0.1.0"
-  kubemanager: "docker.io/opencontrail/contrail-kube-manager-ubuntu16.04:4.0.1.0"
-  vrouterAgent: "docker.io/opencontrail/contrail-agent-ubuntu16.04:4.0.1.0"
-  kubernetesAgent: "docker.io/opencontrail/contrail-kubernetes-agent-ubuntu16.04:4.0.1.0"
-  # vrouterCompiler: "contrail-vrouter-compiler-centos7:4.0.1.0-25"
-  imagePullPolicy: "IfNotPresent"
+  controller: "docker.io/opencontrail/contrail-controller-ubuntu16.04:4.0.1."
 ```
 
 4. Quickstart steps for bringing up kubernetes cluster with latest version
