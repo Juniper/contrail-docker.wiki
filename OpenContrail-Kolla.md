@@ -22,6 +22,8 @@ All the Contrail containers are available publicly through Docker hub.
     This is Kolla specific requirement, not related to Contrail functionalities: https://docs.openstack.org/kolla-ansible/ocata/quickstart.html
   * 32GB main memory (to enable considrable usage of the cluster)
   * 150GB disk space
+  * VCPU's (VM): 4
+* If using AWS choose the EC2 flavor which suffice the above requirements. Find the specific requirements if using AWS to enable creation of VM's on EC2 environment at the end of the instructions.
 * If using VM, the VM should support nested-virtualization to host Openstack virtual infrastructure
 * Root access to the machine is required
 
@@ -226,11 +228,11 @@ Follow the sequence of installation steps:
   
      Bootstrap Host
      ```
-     ansible-playbook -i inventory/all-in-one -e @../etc/kolla/globals.yml -e @../etc/kolla/passwords.yml -e      action=bootstrap-servers kolla-host.yml
+     ansible-playbook -i inventory/all-in-one -e @../etc/kolla/globals.yml -e @../etc/kolla/passwords.yml -e      action=bootstrap-servers OpenContrail-Kolla/kolla-ansible/ansible/kolla-host.yml
      ```
      Deploy Openstack Containers-Kolla
      ```
-     ansible-playbook -vvv -i inventory/all-in-one -e @../etc/kolla/globals.yml -e @../etc/kolla/passwords.yml -e action=deploy site.yml
+     ansible-playbook -vvv -i inventory/all-in-one -e @../etc/kolla/globals.yml -e @../etc/kolla/passwords.yml -e action=deploy OpenContrail-Kolla/kolla-ansible/ansible/site.yml
      ```
 
 * contrail-ansible
@@ -259,7 +261,7 @@ Follow the sequence of installation steps:
   
      Install Contrail Containers
      ```
-     ansible-playbook  -i inventory/my-inventory site.yml
+     ansible-playbook  -i OpenContrail-Kolla/contrail-ansible/playbooks/inventory/my-inventory site.yml
      ```
 
 # Issues and Workaround
@@ -279,3 +281,13 @@ Follow the sequence of installation steps:
       exit
      EOF
      ```
+2. In case of AWS usage, the architecture doesn't support usage of KVM hypervisor in EC2 environment. To enable creation of VM's on Openstack-Compute the following changes have to be done in the nova configuration (this environment is totally for a POC/Test environments and not intended for production).
+    ```
+    After the installation following the steps above:
+
+    cd /etc/kolla/nova-compute/
+
+    vi nova.conf
+
+    Change value "KVM" to "Qemu" and restart the service
+    ```
