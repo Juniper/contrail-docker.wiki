@@ -53,8 +53,7 @@ ___
     ```
 ___
 
-[quote]
-#Notice
+[quote="#Notice
 If you are re-provisioning (bringing up the contrail pods repetitively on the same kubernetes cluster), then you should make sure that
 * Delete Previous configdb and analyticsdb from previous installation
    ```bash
@@ -62,7 +61,7 @@ If you are re-provisioning (bringing up the contrail pods repetitively on the sa
    sudo rm -rf /var/lib/configdb*
    sudo rm -rf /var/lib/analyticsdb*
    ```
-* Make sure vhost0 interface is not present on all your nodes. Rebooting is the easy way to remove the vhost0 interface
+* Make sure vhost0 interface is not present on all your nodes. Rebooting is the easy way to remove the vhost0 interface"]
 [/quote]
 ___
 ## Installation guide (Helm + Contrail)
