@@ -16,7 +16,7 @@ Software version used in this installation guides are
 | Software      | Versions   |
 | ------------- | :--------: |
 | Helm          | > v2.4.0     |
-| Kubernetes    | > v1.6.0    |
+| Kubernetes    | v1.6 - v1.7 |
 | Docker        | 1.11.0  - 1.13.0    |
 | Contrail      | 4.0.1.0    |
 ___
@@ -51,6 +51,20 @@ ___
     ```bash
     kubectl patch deploy/kube-dns --type json  -p='[{"op": "replace", "path": "/spec/template/spec/containers/0/livenessProbe", "value": {"exec": {"command": ["wget", "-O", "-", "http://127.0.0.1:10054/healthcheck/kubedns"]}}}]' -n kube-system && kubectl patch deploy/kube-dns --type json  -p='[{"op": "replace", "path": "/spec/template/spec/containers/1/livenessProbe", "value": {"exec": {"command": ["wget", "-O", "-", "http://127.0.0.1:10054/healthcheck/dnsmasq"]}}}]' -n kube-system && kubectl patch deploy/kube-dns --type json  -p='[{"op": "replace", "path": "/spec/template/spec/containers/2/livenessProbe", "value": {"exec": {"command": ["wget", "-O", "-", "http://127.0.0.1:10054/metrics"]}}}]' -n kube-system
     ```
+___
+
+[quote]
+#Notice
+If you are re-provisioning (bringing up the contrail pods repetitively on the same kubernetes cluster), then you should make sure that
+* Delete Previous configdb and analyticsdb from previous installation
+   ```bash
+   sudo rm -rf /var/lib/contrail*
+   sudo rm -rf /var/lib/configdb*
+   sudo rm -rf /var/lib/analyticsdb*
+   ```
+* Make sure vhost0 interface is not present on all your nodes. Rebooting is the easy way to remove the vhost0 interface
+
+[/quote]
 ___
 ## Installation guide (Helm + Contrail)
 * [Not for fresh installation] If you are re-provisioning contrail on the same setup, make sure that you have deleted previous configdb and analyticsdb data from previous installation
@@ -151,12 +165,12 @@ images:
    deb http://apt.kubernetes.io/ kubernetes-xenial main
    EOF'
    sudo apt-get update -y
-   sudo apt-get install -y kubectl
-   sudo apt-get install -y kubelet
-   sudo apt-get install -y kubeadm
+   sudo apt-get install -y kubectl=1.7.4-00
+   sudo apt-get install -y kubelet=1.7.4-00
+   sudo apt-get install -y kubeadm=1.7.4-00
    sudo apt-get install -y docker-engine
 
-   sudo kubeadm init 
+   sudo kubeadm init --kubernetes-version v1.7.4
    
    mkdir -p $HOME/.kube
    sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
