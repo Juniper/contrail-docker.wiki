@@ -2,7 +2,7 @@
 
 | Software      | Versions   |
 | ------------- | :--------: |
-| Kubernetes    | > v1.6.0   |
+| Kubernetes    | v1.6 - v1.7   |
 | Docker        | 1.11.0 - 1.13.0   |
 | Operating System | Ubuntu 16.04.2, Centos7 |
 
@@ -42,13 +42,20 @@ ___
     ```
 ___
 
-## Steps to provision contrail
+## ## Re-provisioning cluster
 
-1. [*Not for new installation*] If you are re-provisioning contrail on the same setup, make sure that you have deleted previous configdb and analyticsdb data from previous installation
+If you are re-provisioning (bringing up the contrail pods repetitively on the same kubernetes cluster), then you should make sure that
+* Delete Previous configdb and analyticsdb from previous installation
    ```bash
    sudo rm -rf /var/lib/contrail*
    sudo rm -rf /var/lib/configdb*
    sudo rm -rf /var/lib/analyticsdb*
+   ```
+* Make sure vhost0 interface is not present on all your nodes. Rebooting is the easy way to remove the vhost0 interface
+___
+
+
+## Steps to provision contrail
 
 1. Git Clone the contrail-docker repository
   ``` bash
@@ -163,9 +170,9 @@ kubectl label node <node-name> opencontrail.org/controller=true
    deb http://apt.kubernetes.io/ kubernetes-xenial main
    EOF'
    sudo apt-get update -y
-   sudo apt-get install -y kubectl
-   sudo apt-get install -y kubelet
-   sudo apt-get install -y kubeadm
+   sudo apt-get install -y kubectl=1.7.4-00
+   sudo apt-get install -y kubelet=1.7.4-00
+   sudo apt-get install -y kubeadm=1.7.4-00
    sudo apt-get install -y docker-engine
 
    sudo kubeadm init 
@@ -194,7 +201,7 @@ kubectl label node <node-name> opencontrail.org/controller=true
 
    sudo setenforce 0 || true
 
-   yum install -y kubelet kubeadm kubectl docker
+   yum install -y kubelet-1.7.4-0 kubeadm-1.7.4-0 kubectl-1.7.4-0 docker
    systemctl enable docker && systemctl start docker
    systemctl enable kubelet && systemctl start kubelet
 
