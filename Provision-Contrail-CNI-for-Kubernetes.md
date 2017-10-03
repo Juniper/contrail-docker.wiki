@@ -42,7 +42,7 @@ ___
     ```
 ___
 
-## ## Re-provisioning cluster
+## Re-provisioning cluster
 
 If you are re-provisioning (bringing up the contrail pods repetitively on the same kubernetes cluster), then you should make sure that
 * Delete Previous configdb and analyticsdb from previous installation
