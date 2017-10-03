@@ -66,12 +66,6 @@ If you are re-provisioning (bringing up the contrail pods repetitively on the sa
 ___
 
 ## Installation guide (Helm + Contrail)
-* [Not for fresh installation] If you are re-provisioning contrail on the same setup, make sure that you have deleted previous configdb and analyticsdb data from previous installation
-   ```bash
-   sudo rm -rf /var/lib/contrail*
-   sudo rm -rf /var/lib/configdb*
-   sudo rm -rf /var/lib/analyticsdb*
-   ```
 
 * Download and Installing Helm  
 	```bash
