@@ -136,6 +136,10 @@ Look for contrail pod name using the below command
   ```bash
   kubectl exec -it <contrail-pod-name> -n kube-system -- contrail-status   
   ```
+  A one liner for above one would be
+  ```bash
+  for pod_name in `kubectl get pods -n kube-system -o wide | grep contrail | awk '{print $1}'`; do kubectl exec -it  $pod_name -n kube-system -- contrail-status ; done
+  ```
 ___
 
 ## FAQ's
