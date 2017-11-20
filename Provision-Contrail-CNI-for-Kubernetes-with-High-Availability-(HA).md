@@ -28,7 +28,7 @@ ___
   ``` bash
   vim contrail-host-ubuntu-ha-independent-k8s.yaml
   ```
-3. Edit the below variables in configmap and change it according to your setup. Mandatory variables which has to be changed are: `config_nodes` `controller_nodes` `analytics_nodes` `analyticsdb_nodes` `api_server`. Please refer to [input variable wiki](https://github.com/Juniper/contrail-docker/wiki/Definable-input-variables-while-provisioning-contrail-for-k8s) for more details
+4. Edit the below variables in configmap and change it according to your setup. Mandatory variables which has to be changed are: `config_nodes` `controller_nodes` `analytics_nodes` `analyticsdb_nodes` `api_server`. Please refer to [input variable wiki](https://github.com/Juniper/contrail-docker/wiki/Definable-input-variables-while-provisioning-contrail-for-k8s) for more details
   ``` yaml
   data:
   global-config: |-
@@ -60,14 +60,20 @@ ___
     [AGENT]
   ```
 
-4. [OPTIONAL] If it is Contrail pods on Kubernetes master setup and it is desired to run Contrail Agent on master,  then uncomment the below lines under contrail-agent daemonset
+5. Label slave nodes where you want to bring up Contrail pods with following label. In case of Contrail pods on master and slave nodes both, label 2 slave nodes. In case of Contrail pods only on slave nodes, label 3 slave nodes. 
+``` console
+Label the node as opencontrail.org/controller=true using the below command
+kubectl label node <node-name> opencontrail.org/controller=true
+```
+
+6. [OPTIONAL] If it is Contrail pods on Kubernetes master setup and it is desired to run Contrail Agent on master,  then uncomment the below lines under contrail-agent daemonset
   ``` yaml
 #tolerations:
 #- key: node-role.kubernetes.io/master
 #  operator: Exists
 #  effect: NoSchedule
   ``` 
-5. Deploy contrail using either of the below commands
+7. Deploy contrail using either of the below commands
   ``` bash
   kubectl apply -f contrail-host-ubuntu-ha.yaml
   ``` 
@@ -75,7 +81,7 @@ ___
   ``` bash
   kubectl apply -f contrail-host-ubuntu-ha-independent-k8s.yaml
   ``` 
-6. Verifying contrail status on all contrail containers
+8. Verifying contrail status on all contrail containers
 Look for contrail pod name using the below command
 
   ```bash
