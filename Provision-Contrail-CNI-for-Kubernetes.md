@@ -76,7 +76,7 @@ ___
   ``` bash
   vim contrail-host-centos.yaml
   ```
-3. Edit the below variables in configmap and change it according to your setup. Mandatory variables which has to be changed are: `config_nodes` `controller_nodes` `analytics_nodes` `analyticsdb_nodes` `api_server`. Please refer to [input variable wiki](https://github.com/Juniper/contrail-docker/wiki/Definable-input-variables-while-provisioning-contrail-for-k8s) for more details
+4. Edit the below variables in configmap and change it according to your setup. Mandatory variables which has to be changed are: `config_nodes` `controller_nodes` `analytics_nodes` `analyticsdb_nodes` `api_server`. Please refer to [input variable wiki](https://github.com/Juniper/contrail-docker/wiki/Definable-input-variables-while-provisioning-contrail-for-k8s) for more details
   ``` yaml
   data:
   global-config: |-
@@ -108,19 +108,19 @@ ___
     [AGENT]
   ```
 
-4. [OPTIONAL] If it is a single node setup then uncomment the below lines under contrail-agent daemonset
+5. [OPTIONAL] If it is a single node setup then uncomment the below lines under contrail-agent daemonset
   ``` yaml
 #tolerations:
 #- key: node-role.kubernetes.io/master
 #  operator: Exists
 #  effect: NoSchedule
   ``` 
-5. Deploy contrail using the below command
+6. Deploy contrail using the below command
   ``` bash
   kubectl apply -f contrail-host-ubuntu.yaml
   ``` 
 
-6. Verifying contrail status on all contrail containers
+7. Verifying contrail status on all contrail containers
 Look for contrail pod name using the below command
 
   ```bash
