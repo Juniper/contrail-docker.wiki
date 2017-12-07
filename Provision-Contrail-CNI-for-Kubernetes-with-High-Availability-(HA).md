@@ -65,15 +65,16 @@ ___
 Label the node as opencontrail.org/controller=true using the below command
 kubectl label node <node-name> opencontrail.org/controller=true
 ```
-
-6. [OPTIONAL] If it is Contrail pods on Kubernetes master setup and it is desired to run Contrail Agent on master,  then uncomment the below lines under contrail-agent daemonset
+6. One nodes where Contrail controller is present, ensure that /etc/hosts has entries for all controller nodes.
+ 
+7. [OPTIONAL] If it is Contrail pods on Kubernetes master setup and it is desired to run Contrail Agent on master,  then uncomment the below lines under contrail-agent daemonset
   ``` yaml
 #tolerations:
 #- key: node-role.kubernetes.io/master
 #  operator: Exists
 #  effect: NoSchedule
   ``` 
-7. Deploy contrail using either of the below commands
+8. Deploy contrail using either of the below commands
   ``` bash
   kubectl apply -f contrail-host-ubuntu-ha.yaml
   ``` 
@@ -81,7 +82,7 @@ kubectl label node <node-name> opencontrail.org/controller=true
   ``` bash
   kubectl apply -f contrail-host-ubuntu-ha-independent-k8s.yaml
   ``` 
-8. Verifying contrail status on all contrail containers
+9. Verifying contrail status on all contrail containers
 Look for contrail pod name using the below command
 
   ```bash
