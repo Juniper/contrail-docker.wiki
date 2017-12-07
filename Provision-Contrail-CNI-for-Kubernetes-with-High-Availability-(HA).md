@@ -65,7 +65,7 @@ ___
 Label the node as opencontrail.org/controller=true using the below command
 kubectl label node <node-name> opencontrail.org/controller=true
 ```
-6. One nodes where Contrail controller is present, ensure that /etc/hosts has entries for all controller nodes.
+6. On the nodes where Contrail controller is present, ensure that /etc/hosts has entries for all controller nodes.
  
 7. [OPTIONAL] If it is Contrail pods on Kubernetes master setup and it is desired to run Contrail Agent on master,  then uncomment the below lines under contrail-agent daemonset
   ``` yaml
