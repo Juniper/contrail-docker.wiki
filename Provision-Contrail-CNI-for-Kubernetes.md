@@ -3,7 +3,7 @@
 | Software      | Versions   |
 | ------------- | :--------: |
 | Kubernetes    | v1.6 - v1.7   |
-| Docker        | 1.11.0 - 1.13.0   |
+| Docker        | 1.11.0 - 1.12.0   |
 | Operating System | Ubuntu 16.04.2, Centos7 |
 
 ___
