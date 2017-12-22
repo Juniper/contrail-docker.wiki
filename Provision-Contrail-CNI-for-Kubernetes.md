@@ -22,11 +22,13 @@ ___
    * Comamnds for ubuntu 16.04 host OS
    ```bash
    sudo service ufw stop
+   sudo systemctl disable ufw
    sudo iptables -F
    ```
    * Commands for centos7 host OS
    ```bash
    sudo service firewalld stop
+   sudo systemctl disable firewalld
    sudo iptables -F
    ```
 
