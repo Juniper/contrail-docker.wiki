@@ -4,7 +4,9 @@
 | ------------- | :--------: |
 | Kubernetes    | v1.6 - v1.7   |
 | Docker        | 1.11.0 - 1.12.0   |
-| Operating System | Ubuntu 16.04.2, Centos7 |
+| Operating System | Ubuntu 16.04.2, Centos7.3 |
+| Centos Kernel | 3.10.0-514 |
+| Ubuntu kernel | 4.4.0-62 |
 
 ___
 
