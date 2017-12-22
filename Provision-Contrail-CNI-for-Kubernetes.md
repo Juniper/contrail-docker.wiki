@@ -93,6 +93,8 @@ ___
     controller_nodes = 10.84.13.7
     analytics_nodes = 10.84.13.7
     analyticsdb_nodes = 10.84.13.7
+    # For contrail 4.1.0.0, enable the below opscenter_ip option
+    opscenter_ip = 10.84.13.7
   agent-config: |-
     [AGENT]
     compile_vrouter_module = True
