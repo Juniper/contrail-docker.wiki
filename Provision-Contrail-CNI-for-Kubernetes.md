@@ -156,7 +156,7 @@ kubectl get pods -n kube-system -o wide | grep contrail
 
 2. What if contrail-agent pod is not seen?
 ``` console
-So this could be a case where you are having an all in one setup and you have forgot to uncomment the toleration (as mentioned in step4)
+So this could be a case where you are having an all in one setup and you have forgot to uncomment the toleration (as mentioned in step5)
 ```
 
 3. What if you want to bring up contrail control plane pods on node other than kubernetes master?
