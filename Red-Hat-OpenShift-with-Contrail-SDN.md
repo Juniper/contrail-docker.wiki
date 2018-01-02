@@ -1,4 +1,4 @@
-# OpenShift Enterprise 3.6
+# OpenShift Enterprise 3.7
 
 ![openshift-contrail-banner](https://github.com/savithruml/openshift-contrail/blob/master/images/openshift-contrail-banner.png)
 
@@ -40,12 +40,12 @@
 
        (all-nodes)# subscription-manager repos --disable="*"
 
-* Enable only the repositories required by OpenShift Container Platform 3.6
+* Enable only the repositories required by OpenShift Container Platform 3.7
 
        (all-nodes)# subscription-manager repos \
                       --enable="rhel-7-server-rpms" \
                       --enable="rhel-7-server-extras-rpms" \
-                      --enable="rhel-7-server-ose-3.6-rpms" \
+                      --enable="rhel-7-server-ose-3.7-rpms" \
                       --enable="rhel-7-fast-datapath-rpms"
 
 ## Installing Base packages
@@ -127,14 +127,14 @@
               [OSEv3:vars]
               ...
               os_sdn_network_plugin_name='cni'
-              openshift_use_openshift_sdn=false
               openshift_use_contrail=true
               contrail_os_release=redhat7
-              contrail_version=4.0.2.0-34
-              analyticsdb_min_diskgb=15
-              configdb_min_diskgb=10
+              contrail_version=4.1.0.0-8
+              analyticsdb_min_diskgb=50
+              configdb_min_diskgb=25
               vrouter_physical_interface=eno1
-              contrail_docker_images_path=/root/docker_images
+              contrail_docker_images_path=/tmp
+              cni_version=v0.5.2
               ...
 
 * Run the ansible-playbook. This will install OpenShift Container Platform with Contrail Networking
