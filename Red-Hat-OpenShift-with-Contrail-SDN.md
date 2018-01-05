@@ -102,11 +102,11 @@
 
 * Download Contrail-Docker images 
 
-     IMAGE: contrail-kubernetes-docker_4.0.2.0-34_redhat7.tgz (Red Hat Enterprise Linux 7.X)
+     IMAGE: contrail-kubernetes-docker-images_4.1.0.0-8.tgz (Red Hat Enterprise Linux 7.X)
 
-     Download from [here](http://10.84.5.120/github-build/R4.0/34/redhat70/ocata/artifacts/contrail-kubernetes-docker_4.0.2.0-34_redhat7.tgz)
+     Download from [here](http://10.84.5.120/github-build/R4.1/8/redhat70/ocata/artifacts/contrail-kubernetes-docker-images_4.1.0.0-8.tgz)
 
-       (all-nodes)# wget http://10.84.5.120/github-build/R4.0/34/redhat70/ocata/artifacts/contrail-kubernetes-docker_4.0.2.0-34_redhat7.tgz -P /root/docker_images && cd /root/docker_images && tar -xvzf contrail-kubernetes-docker_4.0.2.0-34_redhat7.tgz
+       (all-nodes)# wget http://10.84.5.120/github-build/R4.1/8/redhat70/ocata/artifacts/contrail-kubernetes-docker-images_4.1.0.0-8.tgz -P /root/docker_images && cd /root/docker_images && tar -xvzf contrail-kubernetes-docker-images_4.1.0.0-8.tgz
        
 * Clone OpenShift-Ansible repo
 
