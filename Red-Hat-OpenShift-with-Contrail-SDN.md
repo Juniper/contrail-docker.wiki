@@ -220,16 +220,15 @@
 
 * On masters, we need the following docker containers
 
-1. contrail-controller
-2. contrail-analytics
-3. contrail-analyticsdb
-4. contrail-kube-manager
-
+       1. contrail-controller
+       2. contrail-analytics
+       3. contrail-analyticsdb
+       4. contrail-kube-manager
 
 * On minions, we need the following docker containers
 
-1. contrail-agent
-2. contrail-kubernetes-agent
+       1. contrail-agent
+       2. contrail-kubernetes-agent
 
 * Add contrail, daemon-set-controller to privileged scc
 
@@ -247,7 +246,6 @@
 * Launch the installer
  
        (master)# oc create –f contrail-installer.yml
- 
  
 * Verify services are all up & running
  
