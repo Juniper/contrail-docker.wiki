@@ -2,6 +2,8 @@
 
 ![openshift-contrail-banner](https://github.com/savithruml/openshift-contrail/blob/master/images/openshift-contrail-banner.png)
 
+# Install OpenShift + Contrail SDN
+
 ## Launch Instances
 
     * Master Node   (x1)
@@ -211,3 +213,44 @@
        Contrail: https://<master-node-ip>:8143
 
        OpenShift: https://<master-node-ip>:8443
+
+# Install Contrail SDN only on an existing OpenShift setup
+
+* Download the package from Juniper site. Untar & load the containers
+
+* On masters, we need the following docker containers
+
+1. contrail-controller
+2. contrail-analytics
+3. contrail-analyticsdb
+4. contrail-kube-manager
+
+
+* On minions, we need the following docker containers
+
+1. contrail-agent
+2. contrail-kubernetes-agent
+
+* Add contrail, daemon-set-controller to privileged scc
+
+       (master)# oadm policy add-scc-to-user privileged system:serviceaccount:kube-system:contrail
+       (master)# oadm policy add-scc-to-user privileged system:serviceaccount:daemon-set-controller
+ 
+* Label the masters, so we can launch Contrail pods
+ 
+       (master)# oc label nodes <all-three-master-nodes> opencontrail.org/controller=true
+ 
+* Make masters schedulable
+
+       (master)# oadm manage -<all-three-master-nodes> --schedulable
+ 
+* Launch the installer
+ 
+       (master)# oc create –f contrail-installer.yml
+ 
+ 
+* Verify services are all up & running
+ 
+       (master)# oc get ds –n kube-system
+       (master)# oc get pods –n kube-system
+       (master)# oc exec <contrail-pod-name> contrail-status –n kube-system
