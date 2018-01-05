@@ -214,9 +214,11 @@
 
        OpenShift: https://<master-node-ip>:8443
 
-# Install Contrail SDN only on an existing OpenShift setup
+# Install Contrail SDN on an existing OpenShift setup
 
 * Download the package from Juniper site. Untar & load the containers
+
+      (all-instances)# docker load < <contrail-container-image>.tgz
 
 * On masters, we need the following docker containers
 
