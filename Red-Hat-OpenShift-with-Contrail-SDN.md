@@ -2,9 +2,7 @@
 
 ![openshift-contrail-banner](https://github.com/savithruml/openshift-contrail/blob/master/images/openshift-contrail-banner.png)
 
-## Launch Instances 
-
-### [Azure](https://docs.microsoft.com/en-us/azure/virtual-machines/linux/quick-create-portal)
+## Launch Instances
 
     * Master Node   (x1)
     
@@ -20,7 +18,7 @@
         DISK:       250 G
         SEC GRP:    Allow all traffic from everywhere
 
-**NOTE:** Make sure to launch the instances in the same subnet & remember to select the public IP option when launching the VMs
+**NOTE:** Make sure to launch the instances in the same subnet
 
 ## Host Registration
 
