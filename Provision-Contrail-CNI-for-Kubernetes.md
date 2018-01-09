@@ -63,7 +63,7 @@ ___
 
 1. Git Clone the contrail-docker repository
   ``` bash
-  git clone https://github.com/Juniper/contrail-docker.git -b R4.0
+  git clone https://github.com/Juniper/contrail-docker.git -b R4.1
   ```
 
 2. Go to directory contrail-docker/kubernetes/manifests/
