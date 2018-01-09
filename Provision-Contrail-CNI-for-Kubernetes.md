@@ -58,11 +58,13 @@ If you are re-provisioning (bringing up the contrail pods repetitively on the sa
 * Make sure vhost0 interface is not present on all your nodes. Rebooting is the easy way to remove the vhost0 interface
 
 * Please ensure that linux header are preinstalled on all worker nodes (on Master node too incase you are planing to run Apps on the Master node) 
- 
+ ```bash
  For Ubuntu based install 
    sudo apt-get install linux-headers-$(uname -r)
+ 
  For Centos Based install (kernel headers) 
    sudo yum install "kernel-devel-uname-r == $(uname -r)"
+````
 ___
 
 
