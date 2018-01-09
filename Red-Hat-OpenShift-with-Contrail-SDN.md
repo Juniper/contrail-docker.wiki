@@ -120,7 +120,9 @@
     
 * Populate the install file with Contrail related information
 
-   Example [here](https://github.com/savithruml/openshift-contrail/blob/master/openshift/install-files/all-in-one/ose-install)
+   Example for single master, refer [here](https://github.com/savithruml/openshift-contrail/blob/master/openshift/install-files/all-in-one/ose-install)
+
+   Example for HA master, refer [here](https://github.com/savithruml/openshift-contrail/blob/master/openshift/install-files/all-in-one/ose-install-ha)
 
        (ansible-node)# vi /root/openshift-ansible/inventory/byo/ose-install
 
