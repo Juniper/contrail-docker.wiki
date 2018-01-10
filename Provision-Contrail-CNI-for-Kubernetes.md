@@ -66,9 +66,9 @@ If you are re-provisioning (bringing up the contrail pods repetitively on the sa
    sudo yum install "kernel-devel-uname-r == $(uname -r)"
 ````
  * Label Control Nodes, A user can label a node as a pure K8 control plane node (no router agent or worker node capabilities will be installed on this node) using the below label 
-___```bash
+    ```bash
         kubectl label nodes <node-name> opencontrail.org/controller=true
-````
+    ```
 
 
 ## Steps to provision contrail
