@@ -126,9 +126,9 @@ If you are re-provisioning (bringing up the contrail pods repetitively on the sa
     [AGENT]
   ```
     ``` bash
-  *** 
+ 
   If installing Contrail4.1, Please download the contrail-kubernetes package from Juniper website and upload the       docker images to your internal docker repo. Also update the single yaml file with the docker repo location.
-  ***
+
   ``` 
 5. [OPTIONAL] If it is a single node setup then uncomment the below lines under contrail-agent daemonset
   ``` yaml
