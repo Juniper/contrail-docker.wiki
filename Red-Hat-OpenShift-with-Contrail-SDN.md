@@ -120,6 +120,8 @@
     
 * Populate the install file with Contrail related information
 
+   Make sure to add the masters under [nodes] section of the inventory as well. This will ensure that the contrail control pods will come up on the OpenShift masters
+
    Example for single master, refer [here](https://github.com/savithruml/openshift-contrail/blob/master/openshift/install-files/all-in-one/ose-install)
 
    Example for HA master, refer [here](https://github.com/savithruml/openshift-contrail/blob/master/openshift/install-files/all-in-one/ose-install-ha)
