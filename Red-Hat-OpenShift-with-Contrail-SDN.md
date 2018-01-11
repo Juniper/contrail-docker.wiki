@@ -166,7 +166,7 @@
 
 # Install Contrail SDN on an existing OpenShift setup
 
-* Remove the existing SDN (OVS, calico, nuage, etc) Contact Red Hat for help
+* Remove the existing SDN (OVS, calico, nuage, etc). Refer to respective manuals for help
 
 * Download the package from Juniper site. Untar & load the containers
 
