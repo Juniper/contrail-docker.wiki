@@ -4,9 +4,9 @@
 
 # Install OpenShift + Contrail SDN
 
-## Launch Instances
+## Launch Instances (Azure/AWS/Baremetal)
 
-    * Master Node   (x1)
+    * Master Node   (x1 / x3 for HA)
     
         IMAGE:      RHEL 7.3/7.4
         CPU/RAM:    4 CPU / 32 GB RAM
@@ -18,6 +18,13 @@
         IMAGE:      RHEL 7.3/7.4
         CPU/RAM:    8 CPU / 64 GB RAM
         DISK:       250 G
+        SEC GRP:    Allow all traffic from everywhere
+
+    * Loadbalancer Node (x1) in case of HA. Ignore this for a single master installation
+    
+        IMAGE:      RHEL 7.3/7.4
+        CPU/RAM:    2 CPU / 16 GB RAM
+        DISK:       100 G
         SEC GRP:    Allow all traffic from everywhere
 
 **NOTE:** Make sure to launch the instances in the same subnet
