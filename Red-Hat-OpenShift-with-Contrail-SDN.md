@@ -209,11 +209,13 @@
 
        (master)# oadm manage -<all-three-master-nodes> --schedulable
  
-* Populate the single YAML file based on your setup & launch the installer
+* Populate the single YAML file based on your setup
  
        (master)# wget https://raw.githubusercontent.com/savithruml/openshift-contrail/master/openshift/install-files/all-in-one/contrail-installer.yaml
 
-       Refer to this [example file](https://github.com/savithruml/openshift-contrail/blob/master/openshift/install-files/all-in-one/contrail-installer.yaml) 
+  Refer to this [example file](https://github.com/savithruml/openshift-contrail/blob/master/openshift/install-files/all-in-one/contrail-installer.yaml) & populate the YAML file
+
+* Launch the installer
 
        (master)# oc create –f contrail-installer.yml
  
