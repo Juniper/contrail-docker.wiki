@@ -107,14 +107,14 @@
 
 ## Install OpenShift with Contrail Networking
 
-* Download Contrail-Docker images 
+* Download the package from Juniper site
+  
+  Download from [here](https://www.juniper.net/support/downloads/?p=contrail#sw)
+  
+  IMAGE: Redhat 7 + Containers - OpenShift
+     
+       (ansible-node)# wget <contrail-container-image>.tgz
 
-     IMAGE: contrail-kubernetes-docker-images_4.1.0.0-8.tgz (Red Hat Enterprise Linux 7.X)
-
-     Download from [here](https://www.juniper.net/support/downloads/?p=contrail#sw)
-
-       (ansible-node)# wget <contrail-kubernetes-docker-images_4.1.0.0-8.tgz> -P /root/docker_images && cd /root/docker_images && tar -xvzf contrail-kubernetes-docker-images_4.1.0.0-8.tgz
-       
 * Clone OpenShift-Ansible repo
 
        (ansible-node)# cd /root
@@ -144,7 +144,7 @@
               analyticsdb_min_diskgb=50
               configdb_min_diskgb=25
               vrouter_physical_interface=eno1
-              contrail_docker_images_path=/tmp
+              contrail_docker_images_path=/root
               cni_version=v0.5.2
               ...
 
@@ -176,7 +176,12 @@
 * Remove the existing SDN (OVS, calico, nuage, etc). Refer to respective manuals for help
 
 * Download the package from Juniper site. Untar & load the containers
-
+  
+  Download from [here](https://www.juniper.net/support/downloads/?p=contrail#sw)
+  
+  IMAGE: Redhat 7 + Containers - OpenShift
+     
+      (all-instances)# wget <contrail-container-image>.tgz && tar -xvzf <contrail-container-image>.tgz
       (all-instances)# docker load < <contrail-container-image>.tgz
 
 * On masters, we need the following docker containers
@@ -204,8 +209,12 @@
 
        (master)# oadm manage -<all-three-master-nodes> --schedulable
  
-* Launch the installer
+* Populate the single YAML file based on your setup & launch the installer
  
+       (master)# wget https://raw.githubusercontent.com/savithruml/openshift-contrail/master/openshift/install-files/all-in-one/contrail-installer.yaml
+
+       Refer to this [example file](https://github.com/savithruml/openshift-contrail/blob/master/openshift/install-files/all-in-one/contrail-installer.yaml) 
+
        (master)# oc create –f contrail-installer.yml
  
 * Verify services are all up & running
