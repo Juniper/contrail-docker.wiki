@@ -111,9 +111,9 @@
   
   Download from [here](https://www.juniper.net/support/downloads/?p=contrail#sw)
   
-  IMAGE: Redhat 7 + Containers - OpenShift
+  IMAGE: Redhat 7 + Kubernetes
      
-       (ansible-node)# wget <contrail-container-image>.tgz
+       (ansible-node)# wget <contrail-container-image>.tgz && tar -xvzf <contrail-container-image>.tgz
 
 * Clone OpenShift-Ansible repo
 
