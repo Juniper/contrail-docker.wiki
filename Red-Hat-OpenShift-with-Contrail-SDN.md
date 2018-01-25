@@ -105,6 +105,12 @@
        (ansible-node)# ssh-copy-id root@<master>
        (ansible-node)# ssh-copy-id root@<slave>
 
+* Sync NTP
+
+       (all-nodes)# service ntpd stop
+       (all-nodes)# ntpdate -s time.nist.gov
+       (all-nodes)# service ntpd start
+
 ## Install OpenShift with Contrail Networking
 
 * Download the package from Juniper site
