@@ -236,7 +236,11 @@
        (master-node)# htpasswd /etc/origin/master/htpasswd admin
        (master-node)# oc login -u admin
 
+* Patch restricted SCC
+
+       (master-node)# oc patch scc restricted --patch='{ "runAsUser": { "type": "RunAsAny" } }'
+
 * Check if you can open & login to Contrail & OpenShift Web-UI, else flush iptables
 
-        Contrail: https://<master-node-ip>:8143
-        OpenShift: https://<master-node-ip>:8443
+       Contrail: https://<master-node-ip>:8143
+       OpenShift: https://<master-node-ip>:8443
