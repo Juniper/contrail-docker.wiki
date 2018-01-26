@@ -205,7 +205,7 @@
 * Add contrail, daemon-set-controller to privileged scc
 
        (master)# oadm policy add-scc-to-user privileged system:serviceaccount:kube-system:contrail
-       (master)# oadm policy add-scc-to-user privileged system:serviceaccount:daemon-set-controller
+       (master)# oadm policy add-scc-to-user privileged system:serviceaccount:kube-system:daemon-set-controller
  
 * Label the masters, so we can launch Contrail pods
  
