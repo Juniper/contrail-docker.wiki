@@ -230,3 +230,13 @@
        (master)# oc get ds –n kube-system
        (master)# oc get pods –n kube-system
        (master)# oc exec <contrail-pod-name> contrail-status –n kube-system
+
+* Create a password for admin user to login to the UI
+
+       (master-node)# htpasswd /etc/origin/master/htpasswd admin
+       (master-node)# oc login -u admin
+
+* Check if you can open & login to Contrail & OpenShift Web-UI, else flush iptables
+
+        Contrail: https://<master-node-ip>:8143
+        OpenShift: https://<master-node-ip>:8443
