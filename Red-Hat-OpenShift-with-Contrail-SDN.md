@@ -217,9 +217,9 @@
 
 * Open relevant Contrail SDN ports in iptables
 
-     On master instances, open the [following ports](https://github.com/savithruml/openshift-contrail/blob/master/openshift/install-files/all-in-one/iptables-master)
+    1. On master instances, open the [following ports](https://github.com/savithruml/openshift-contrail/blob/master/openshift/install-files/all-in-one/iptables-master)
 
-     On node instances, open the [following ports](https://github.com/savithruml/openshift-contrail/blob/master/openshift/install-files/all-in-one/iptables-node)
+    2. On node instances, open the [following ports](https://github.com/savithruml/openshift-contrail/blob/master/openshift/install-files/all-in-one/iptables-node)
 
 * Populate the single YAML file based on your setup
  
