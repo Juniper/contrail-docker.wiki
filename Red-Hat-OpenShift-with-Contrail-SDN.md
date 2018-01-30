@@ -209,12 +209,18 @@
  
 * Label the masters, so we can launch Contrail pods
  
-       (master)# oc label nodes <all-three-master-nodes> opencontrail.org/controller=true
+       (master)# oc label nodes <all-master-nodes> opencontrail.org/controller=true
  
 * Make masters schedulable
 
-       (master)# oadm manage -<all-three-master-nodes> --schedulable
- 
+       (master)# oadm manage <all-master-nodes> --schedulable
+
+* Open relevant Contrail SDN ports in iptables
+
+     On master instances, open the [following ports](https://github.com/savithruml/openshift-contrail/blob/master/openshift/install-files/all-in-one/iptables-master)
+
+     On node instances, open the [following ports](https://github.com/savithruml/openshift-contrail/blob/master/openshift/install-files/all-in-one/iptables-node)
+
 * Populate the single YAML file based on your setup
  
        (master)# wget https://raw.githubusercontent.com/savithruml/openshift-contrail/master/openshift/install-files/all-in-one/contrail-installer.yaml
