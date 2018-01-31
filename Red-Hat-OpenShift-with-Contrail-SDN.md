@@ -240,7 +240,6 @@
 * Create a password for admin user to login to the UI
 
        (master-node)# htpasswd /etc/origin/master/htpasswd admin
-       (master-node)# oc login -u admin
 
 * Patch restricted SCC
 
