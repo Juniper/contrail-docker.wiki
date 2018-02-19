@@ -105,6 +105,8 @@
        (ansible-node)# ssh-copy-id root@<master>
        (ansible-node)# ssh-copy-id root@<slave>
 
+  If passwordless SSH doesn't work, make sure to turn set `StrictModes no` in `/etc/ssh/sshd_config` & restart SSH service
+
 * Sync NTP
 
        (all-nodes)# service ntpd stop
