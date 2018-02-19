@@ -67,7 +67,7 @@
 
 * Install the following package, which provides OpenShift Container Platform utilities
       
-       (all-nodes)# yum install atomic-openshift-excluder atomic-openshift-utils git -y
+       (all-nodes)# yum install atomic-openshift-excluder atomic-openshift-utils git python-netaddr -y
 
 * Remove the atomic-openshift packages from the list for the duration of the installation 
 
@@ -159,7 +159,6 @@
 * Run the ansible-playbook. This will install OpenShift Container Platform with Contrail Networking
 
        (ansible-node)# cd /root/openshift-ansible
-       (ansible-node)# yum install python-netaddr -y
        (ansible-node)# ansible-playbook -i inventory/byo/ose-install inventory/byo/ose-prerequisites.yml
        (ansible-node)# ansible-playbook -i inventory/byo/ose-install playbooks/byo/openshift_facts.yml
        (ansible-node)# ansible-playbook -i inventory/byo/ose-install playbooks/byo/config.yml
