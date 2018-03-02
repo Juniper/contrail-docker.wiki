@@ -156,7 +156,7 @@
               cni_version=v0.5.2
               ...
 
-  For each of the above variables, refer to this [doc](https://github.com/savithruml/openshift-ansible/blob/contrail-openshift/roles/contrail_master/README.md)
+  **NOTE:** To understand each of the above parameters, refer to this [doc](https://github.com/savithruml/openshift-ansible/blob/contrail-openshift/roles/contrail_master/README.md)
 
 * Run the ansible-playbook. This will install OpenShift Container Platform with Contrail Networking
 
@@ -173,6 +173,10 @@
 *  Create a password for admin user to login to the UI
     
        (master-node)# htpasswd /etc/origin/master/htpasswd admin
+
+*  Assign cluster-admin role to admin user
+
+       (master-node)# oadm policy add-cluster-role-to-user cluster-admin admin
        (master-node)# oc login -u admin
 
 * Check if you can open & login to Contrail & OpenShift Web-UI, else flush iptables
