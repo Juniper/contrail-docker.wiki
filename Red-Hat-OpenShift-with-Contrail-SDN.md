@@ -185,6 +185,8 @@
 
        OpenShift: https://<master-node-ip>:8443
 
+* Test by launching pods, services, namespaces, network-policies, ingress, etc., by looking at these [examples](https://github.com/savithruml/openshift-contrail/tree/master/openshift/examples)
+
 # Install Contrail SDN on an existing OpenShift setup
 
 * Remove the existing SDN (OVS, calico, nuage, etc). Refer to respective manuals for help
@@ -249,6 +251,11 @@
 
        (master-node)# htpasswd /etc/origin/master/htpasswd admin
 
+*  Assign cluster-admin role to admin user
+
+       (master-node)# oadm policy add-cluster-role-to-user cluster-admin admin
+       (master-node)# oc login -u admin
+
 * Patch restricted SCC
 
        (master-node)# oc patch scc restricted --patch='{ "runAsUser": { "type": "RunAsAny" } }'
@@ -257,3 +264,5 @@
 
        Contrail: https://<master-node-ip>:8143
        OpenShift: https://<master-node-ip>:8443
+
+* Test by launching pods, services, namespaces, network-policies, ingress, etc., by looking at these [examples](https://github.com/savithruml/openshift-contrail/tree/master/openshift/examples)
