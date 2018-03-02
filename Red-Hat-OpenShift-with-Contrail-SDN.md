@@ -156,7 +156,7 @@
               cni_version=v0.5.2
               ...
 
-      For each of the above variables, refer to this [doc](https://github.com/savithruml/openshift-ansible/blob/contrail-openshift/roles/contrail_master/README.md)
+  For each of the above variables, refer to this [doc](https://github.com/savithruml/openshift-ansible/blob/contrail-openshift/roles/contrail_master/README.md)
 
 * Run the ansible-playbook. This will install OpenShift Container Platform with Contrail Networking
 
