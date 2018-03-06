@@ -6,8 +6,7 @@
 
 * Install required/useful tools
 ```
-yum -y install epel-release 
-yum -y install git ansible net-tools
+yum -y install epel-release git ansible net-tools
 ```
 
 * Clone contrail-ansible-deployer repo
