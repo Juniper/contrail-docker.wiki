@@ -1,8 +1,9 @@
 Prerequisite:
 
 * Reimmage node to centos 7.4 :
-
-   /cs-shared/server-manager/client/server-manager reimage --server_id b2s99 centos-7.4
+``` 
+/cs-shared/server-manager/client/server-manager reimage --server_id b2s99 centos-7.4
+```
 
 * Install git 
 
