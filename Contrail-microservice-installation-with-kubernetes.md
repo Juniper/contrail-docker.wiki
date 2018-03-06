@@ -4,10 +4,10 @@
 /cs-shared/server-manager/client/server-manager reimage --server_id b2s99 centos-7.4
 ```
 
-* Install git 
+* Install required/useful tools
 ```
 yum -y install epel-release 
-yum -y install git ansible
+yum -y install git ansible net-tools
 ```
 
 * Clone contrail-ansible-deployer repo
@@ -20,6 +20,8 @@ cd contrail-ansible-deployer
   Here is a sample file for 2 node kubernetes install.
 
 ```
+Sample config/instances.yaml
+
 provider_config:
   bms:
    ssh_pwd: c0ntrail123
@@ -49,21 +51,17 @@ contrail_configuration:
   CONTAINER_REGISTRY: opencontrailnightly
   CONTRAIL_VERSION: latest
 ```
-* Install ansible if not installed:
-yum install ansible
-
-* Swap off: k8s assumes swap is disabled: 
+* Turn swap off:
+``` 
 swapoff -a
+```
 
-* There some problem with script so you need to install nettools(temp fix):
-yum install net-tools -y
-
-* Step 1:
+* Run Configure
+```
 ansible-playbook -i inventory/ playbooks/configure_instances.yml
+```
 
-* Step 2:
+* Run Install
+```
 ansible-playbook -e orchestrator=kubernetes -i inventory/ playbooks/install_contrail.yml
-
-
-
-Sample config/instances.yaml
+```
