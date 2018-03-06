@@ -13,32 +13,13 @@ yum -y install git ansible
 * Clone contrail-ansible-deployer repo
 ```
 git clone https://github.com/Juniper/contrail-ansible-deployer.git
+cd contrail-ansible-deployer
 ```
 
-* cd into contrail-ansible-deployer
+* Edit config/instances.yaml and fill in appropriate values.
+  Here is a sample file for 2 node kubernetes install.
 
-* Edit config/instances.yaml as shown below sample file is 2 node one master
-
-* Install ansible if not installed:
-yum install ansible
-
-* Swap off: k8s assumes swap is disabled: 
-swapoff -a
-
-* There some problem with script so you need to install nettools(temp fix):
-yum install net-tools -y
-
-* Step 1:
-ansible-playbook -i inventory/ playbooks/configure_instances.yml
-
-* Step 2:
-ansible-playbook -e orchestrator=kubernetes -i inventory/ playbooks/install_contrail.yml
-
-
-
-Sample config/instances.yaml
-
-```yaml
+```
 provider_config:
   bms:
    ssh_pwd: c0ntrail123
@@ -68,3 +49,21 @@ contrail_configuration:
   CONTAINER_REGISTRY: opencontrailnightly
   CONTRAIL_VERSION: latest
 ```
+* Install ansible if not installed:
+yum install ansible
+
+* Swap off: k8s assumes swap is disabled: 
+swapoff -a
+
+* There some problem with script so you need to install nettools(temp fix):
+yum install net-tools -y
+
+* Step 1:
+ansible-playbook -i inventory/ playbooks/configure_instances.yml
+
+* Step 2:
+ansible-playbook -e orchestrator=kubernetes -i inventory/ playbooks/install_contrail.yml
+
+
+
+Sample config/instances.yaml
