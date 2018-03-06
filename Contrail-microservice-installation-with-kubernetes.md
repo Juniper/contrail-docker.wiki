@@ -25,7 +25,7 @@ yum install net-tools -y
 ansible-playbook -i inventory/ playbooks/configure_instances.yml
 
 * Step 2:
-ansible-playbook -i inventory/ playbooks/install_contrail.yml
+ansible-playbook -e orchestrator=kubernetes -i inventory/ playbooks/install_contrail.yml
 
 
 
