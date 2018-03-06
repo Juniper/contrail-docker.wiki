@@ -7,6 +7,7 @@ Prerequisite:
 * Install git 
 
    yum -y install epel-release 
+
    yum -y install git ansible
 
 * Clone deployer repo:
