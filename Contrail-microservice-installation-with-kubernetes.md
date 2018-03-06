@@ -58,6 +58,6 @@ instances:
      k8s_node:                   # Optional.
    ip: 10.84.22.27
 contrail_configuration:
-  CONTAINER_REGISTRY: michaelhenkel
-  CONTRAIL_VERSION: 5.0-20180219195722-centos7-ocata
+  CONTAINER_REGISTRY: opencontrailnightly
+  CONTRAIL_VERSION: latest
 ```
