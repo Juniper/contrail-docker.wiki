@@ -39,13 +39,13 @@ instances:
       analytics:               # Optional.
       webui:                   # Optional.
       k8s_master:                   # Optional.
-   ip: 10.84.22.26
+   ip: 10.84.22.90
   bms2:
    provider: bms
    roles:            # Optional.  If roles is not defined, all below roles will be created
      vrouter:         # Optional.
      k8s_node:                   # Optional.
-   ip: 10.84.22.27
+   ip: 10.84.22.91
 contrail_configuration:
   CONTAINER_REGISTRY: opencontrailnightly
   CONTRAIL_VERSION: latest
