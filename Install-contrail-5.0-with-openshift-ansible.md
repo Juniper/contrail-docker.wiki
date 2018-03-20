@@ -1,3 +1,9 @@
+Reimage all your servers with : 
+
+```shell
+/cs-shared/server-manager/client/server-manager reimage --server_id server1 centos-7.4
+```
+
 Setup environment(all nodes):
 
 ```shell
