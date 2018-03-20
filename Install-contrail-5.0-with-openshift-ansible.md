@@ -1,28 +1,28 @@
-Reimage all your servers with : 
+### Reimage all your servers with : 
 
 ```shell
 /cs-shared/server-manager/client/server-manager reimage --server_id server1 centos-7.4
 ```
 
-Setup environment(all nodes):
+### Setup environment(all nodes):
 
 ```shell
 yum install ansible vim git wget -y && wget -O /tmp/epel-release-latest-7.noarch.rpm https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm && rpm -ivh /tmp/epel-release-latest-7.noarch.rpm && yum update -y
 ```
 
-Clone ansible repo (ansible node): 
+### Clone ansible repo (ansible node): 
 
 ```shell
 git clone https://github.com/vinarao/openshift-ansible.git -b contrail-5.0
 ```
 
-For this setup am assuming one master one slave
+### For this setup am assuming one master one slave
 
 master : server1 (10.84.11.11)
 
 slave : server2 (10.84.11.22)
 
-Edit /etc/hosts to have all machines entry for eg(all nodes):
+### Edit /etc/hosts to have all machines entry for eg(all nodes):
 
 ```shell
 [root@server1]# cat /etc/hosts
@@ -33,7 +33,7 @@ Edit /etc/hosts to have all machines entry for eg(all nodes):
 10.84.11.22 server2.contrail.juniper.net server2
 ```
 
-Setup passless ssh to ansible node itself and all nodes:
+### Setup passless ssh to ansible node itself and all nodes:
 
 ```shell
 ssh-keygen -t rsa
@@ -41,7 +41,7 @@ ssh-copy-id root@10.84.11.11
 ssh-copy-id root@10.84.11.22
 ```
 
-Run ansible playbook:
+### Run ansible playbook:
 Before running make sure that you have edited inventory/byo/ose-install file as shown below
 
 ```shell 
@@ -52,7 +52,7 @@ ansible-playbook -i inventory/byo/ose-install playbooks/byo/config.yml
 
 
 
-Note (temporary fixes):
+### Note (temporary fixes):
 
 If you see below error :
 
@@ -73,7 +73,7 @@ ansible-playbook -i inventory/byo/ose-install playbooks/byo/config.yml
 ```
 
 
-Sample ose-install file:
+### Sample ose-install file:
 
 ```yaml
 [OSEv3:children]
