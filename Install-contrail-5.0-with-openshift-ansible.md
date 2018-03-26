@@ -54,12 +54,29 @@ ansible-playbook -i inventory/byo/ose-install playbooks/byo/config.yml
 
 ### Note (temporary fixes):
 
-If you see below error :
+If you see any of below couple of different TASK errors :
 
 ```shell 
 TASK [contrail_node : Label master nodes with opencontrail.org/controller=true] ******************************************************************************************************
 Tuesday 20 March 2018  12:22:35 -0700 (0:00:00.672)       0:16:36.099 *********
 failed: [10.84.11.22 -> 10.84.11.11] (item=10.84.11.11) => {"changed": true, "cmd": ["oc", "label", "nodes", "server1", "opencontrail.org/controller=true", "--overwrite=true"], "delta": "0:00:00.212255", "end": "2018-03-20 12:22:35.756727", "item": "10.84.11.11", "msg": "non-zero return code", "rc": 1, "start": "2018-03-20 12:22:35.544472", "stderr": "Error from server (NotFound): nodes \"server1\" not found", "stderr_lines": ["Error from server (NotFound): nodes \"server1\" not found"], "stdout": "", "stdout_lines": []}
+
+(or)
+TASK openshift_node :  restart node
+RUNNING HANDLER [openshift_node : restart node] ***********************************************************************************************************************************************************
+Wednesday 21 March 2018  14:19:48 -0700 (0:00:00.086)       0:14:48.981 ******* 
+FAILED - RETRYING: restart node (3 retries left).
+FAILED - RETRYING: restart node (3 retries left).
+FAILED - RETRYING: restart node (3 retries left).
+FAILED - RETRYING: restart node (2 retries left).
+FAILED - RETRYING: restart node (2 retries left).
+FAILED - RETRYING: restart node (2 retries left).
+FAILED - RETRYING: restart node (1 retries left).
+FAILED - RETRYING: restart node (1 retries left).
+FAILED - RETRYING: restart node (1 retries left).
+fatal: [10.87.36.11]: FAILED! => {"attempts": 3, "changed": false, "msg": "Unable to restart service origin-node: Job for origin-node.service failed because the control process exited with error code. See \"systemctl status origin-node.service\" and \"journalctl -xe\" for details.\n"}
+fatal: [10.87.36.10]: FAILED! => {"attempts": 3, "changed": false, "msg": "Unable to restart service origin-node: Job for origin-node.service failed because the control process exited with error code. See \"systemctl status origin-node.service\" and \"journalctl -xe\" for details.\n"}
+fatal: [10.87.36.12]: FAILED! => {"attempts": 3, "changed": false, "msg": "Unable to restart service origin-node: Job for origin-node.service failed because the control process exited with error code. See \"systemctl status origin-node.service\" and \"journalctl -xe\" for details.\n"}
 ```
 
 Fix:
