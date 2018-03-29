@@ -66,6 +66,8 @@ Provision a Kubernetes cluster on AWS with AWS as cloud provider. Make sure Cent
 
     [https://github.com/Juniper/contrail-container-builder](https://github.com/Juniper/contrail-container-builder)
 
+   From Contrail UI (https://\<Contrail Controller IP\>:8143), for the vhost0 ports on worker nodes, uncheck "packet mode".
+  
  2a. Provision NGINX Ingress controller using steps in the following Wiki. 
 
 [https://github.com/kubernetes/ingress-nginx/tree/master/deploy](https://github.com/kubernetes/ingress-nginx/tree/master/deploy)
