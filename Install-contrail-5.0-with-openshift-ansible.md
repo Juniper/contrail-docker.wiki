@@ -13,7 +13,7 @@ yum install ansible vim git wget -y && wget -O /tmp/epel-release-latest-7.noarch
 ### Clone ansible repo (ansible node): 
 
 ```shell
-git clone https://github.com/vinarao/openshift-ansible.git -b contrail-5.0
+git clone https://github.com/Juniper/openshift-ansible.git -b release-3.7-contrail
 ```
 
 ### For this setup am assuming one master one slave
