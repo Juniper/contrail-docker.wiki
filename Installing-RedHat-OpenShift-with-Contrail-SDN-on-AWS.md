@@ -60,6 +60,8 @@ It leverages AWS's CloudFormation to launch the stack & takes approximately 30 m
 
 * Run the script from the master instance's /root directory
 
+       (local-instance)# ssh root@ec2-<public-ip>.us-west-1.compute.amazonaws.com
+
        (master-instance)# cd /root
        (master-instance)# ~/run.sh
 
