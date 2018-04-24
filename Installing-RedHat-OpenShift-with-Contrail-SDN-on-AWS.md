@@ -80,5 +80,9 @@ It leverages AWS's CloudFormation to launch the stack & takes approximately 30 m
 
   ![contrail-webui](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/6-contrail-ui.jpg)
 
+* Try launching an application using OpenShift Build. Follow
+
+  [![Build automated scale-out applications using OpenShift & Contrail SDN](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/5-build-example.jpg)](https://www.youtube.com/watch?v=lvR3oTX5Ra0)
+
   
        
