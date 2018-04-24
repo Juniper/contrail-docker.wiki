@@ -56,7 +56,7 @@ It leverages AWS's CloudFormation to launch the stack & takes approximately 30 m
   
   ![monitor-stack](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/2-monitor.jpg)
 
-* Once complete, navigate to the outputs section & copy the **ShellURL**. Login to the instance using the ShellURL & the password you set
+* Once complete, navigate to the **Outputs** tab & copy the ShellURL value. Login to the instance using the ShellURL & the password you set
 
   ![complete-stack](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/3-complete.jpg)
 
@@ -68,3 +68,17 @@ It leverages AWS's CloudFormation to launch the stack & takes approximately 30 m
        (master-instance)# ~/run.sh
 
   ![run-stack](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/4-run-sh.jpg)
+
+* Once install is complete, enter the password for "admin" user to login into OpenShift UI
+
+       (master-instance)# oadm policy add-cluster-role-to-user cluster-admin admin
+       (master-instance)# htpasswd /etc/origin/master/htpasswd admin
+
+* Login to the WebUI's of both OpenShift & Contrail. The URL's are listed in the **Outputs** tab of AWS CloudFormation
+
+  ![openshift-webui](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/5-openshift-ui.jpg)
+
+  ![contrail-webui](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/6-contrail-ui.jpg)
+
+  
+       
