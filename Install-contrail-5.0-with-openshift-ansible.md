@@ -7,8 +7,7 @@
 ### Setup environment(all nodes):
 
 ```shell
-yum install python-pip vim git wget -y && wget -O /tmp/epel-release-latest-7.noarch.rpm https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm && rpm -ivh /tmp/epel-release-latest-7.noarch.rpm && yum update -y
-pip install ansible==2.5.2
+yum install python-pip vim git wget -y && wget -O /tmp/epel-release-latest-7.noarch.rpm https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm && rpm -ivh /tmp/epel-release-latest-7.noarch.rpm && yum update -y && pip install ansible==2.5.2
 ```
 
 ### Clone ansible repo (ansible node): 
