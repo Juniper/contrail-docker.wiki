@@ -31,6 +31,8 @@ slave : server2 (10.84.11.22)
 10.84.5.100 puppet
 10.84.11.11 server1.contrail.juniper.net server1
 10.84.11.22 server2.contrail.juniper.net server2
+20.1.1.1    server1.contrail.juniper.net server1
+20.1.1.2    server2.contrail.juniper.net server2
 ```
 
 ### Setup passless ssh to ansible node itself and all nodes:
