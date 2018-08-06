@@ -1,3 +1,5 @@
+# ==========DEPRICATED==========
+## PLEASE REFER TO NEW DOCS: [LINK](https://github.com/Juniper/contrail-kubernetes-docs/tree/master/install/openshift)
 ### Reimage all your servers with : 
 
 ```shell
