@@ -1,0 +1,1 @@
+Why you use private registry (10.84.5.71:5000) instead of Public registry?
